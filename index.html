@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luzart Tattoo</title>
+<meta name="description" content="Estúdio de tatuagem e piercing no Centro de Florianópolis. Conheça os artistas da Luzart Tattoo e peça seu orçamento pelo WhatsApp.">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap"></noscript>
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Layout: hero em tela cheia com retrato, letreiro, faixas alternadas papel/areia, colunas de até 72rem.
+   Paleta original do projeto (papel quente, tinta preta amarronzada, marrom terroso). Visual claro único, por escolha. */
+:root {
+  /* Paleta Luzart: preto predominante, dourado do logo e branco */
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #f4f1ea;
+  --card: #131211;
+  --primary: #0a0a0a;
+  --primary-fg: #f4f1ea;
+  --secondary: #1c1a15;
+  --secondary-soft: #0f0e0c;
+  --secondary-fg: #e9d9a6;
+  --muted-fg: #a8a296;
+  --accent: #d4af37;
+  --gold: #e6c65c;
+  --gold-fg: #111;
+  --gold-grad: linear-gradient(135deg, #f7e28a 0%, #d4af37 45%, #a8821f 100%);
+  --border: rgb(212 175 55 / .2);
+  --destructive: oklch(0.68 0.2 27);
+  --hero-fg: #fff;
+  --hero-muted: #d9d3c5;
+  --overlay: rgb(0 0 0 / .62);
+  --scrim: rgb(0 0 0 / .92);
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 0.375rem;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; border-color: var(--border); }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap {
+  max-width: 72rem; margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.section { padding-block: 4rem; }
+@media (min-width: 768px) { .section { padding-block: 6rem; } }
+.h2 { font-size: 1.875rem; line-height: 1.15; text-align: center; }
+@media (min-width: 768px) { .h2 { font-size: 2.25rem; } }
+.lead { font-size: .875rem; color: var(--muted-fg); text-align: center; margin: 1rem auto 0; max-width: 28rem; line-height: 1.6; }
+.eyebrow { font-size: .75rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
+.icon { width: 1rem; height: 1rem; flex: none; }
+
+/* HERO */
+.hero { position: relative; overflow: hidden; background: var(--primary); color: var(--hero-fg); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 38%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: var(--overlay); }
+.hero-inner {
+  position: relative; z-index: 1; min-height: 78svh; display: flex; align-items: flex-end; justify-content: center;
+  padding-block: 5rem 3.5rem;
+}
+@media (min-width: 768px) { .hero-inner { min-height: 84svh; align-items: center; padding-block: 6rem; } }
+.hero-copy { max-width: 36rem; text-align: center; }
+.hero-brand { margin-bottom: 1rem; font-size: .75rem; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--hero-muted); }
+.hero h1 { font-size: 3rem; line-height: 1.05; color: var(--hero-fg); }
+@media (min-width: 768px) { .hero h1 { font-size: 4.5rem; } }
+@media (min-width: 1024px) { .hero h1 { font-size: 4.75rem; } }
+.hero-sub { margin: 1.5rem auto 0; max-width: 28rem; font-size: 1rem; line-height: 1.65; color: var(--hero-muted); }
+@media (min-width: 768px) { .hero-sub { font-size: 1.125rem; } }
+.hero-cta { margin-top: 2rem; }
+.hero-video::-webkit-media-controls, .hero-video::-webkit-media-controls-start-playback-button, .hero-video::-webkit-media-controls-overlay-play-button, .hero-video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; }
+.hero-video { pointer-events: none; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; background: var(--primary); }
+@media (min-width: 900px) {
+  .hero::after { display: none; }
+  .hero-video {
+    inset: auto; top: 50%; left: 73%; transform: translate(-50%, -50%); z-index: 1;
+    height: min(78%, 44rem); margin-top: 1.5rem; width: auto; aspect-ratio: 9 / 16; border-radius: 1.25rem;
+    box-shadow: 0 0 0 1px oklch(0.8 0.12 88 / .45), 0 30px 80px oklch(0 0 0 / .55);
+  }
+  .hero-copy { max-width: 31rem; }
+}
+.hero-brand { color: var(--gold); }
+
+@media (min-width: 900px) {
+  .hero > img { left: auto; width: 56%; object-position: 50% 34%; }
+  .hero::after { background: linear-gradient(90deg, var(--primary) 0 44%, oklch(0.2 0.006 80 / .4) 56%, transparent 72%); }
+  .hero-inner { justify-content: flex-start; }
+  .hero-copy { text-align: left; max-width: 31rem; }
+  .hero-sub { margin-left: 0; }
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 0; border-radius: 999px; background: var(--primary); color: var(--primary-fg);
+  padding: .9rem 1.75rem; font-size: .875rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; transition: transform .2s ease;
+}
+.btn:hover { transform: scale(1.03); }
+.btn-light { background: var(--gold); color: var(--gold-fg); }
+
+
+/* ESTILOS */
+.band-card { background: var(--card); border-top: 1px solid var(--border); }
+.styles-viewport { overflow: hidden; padding-bottom: .5rem; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.styles-viewport.dragging { cursor: grabbing; }
+.styles-track { display: flex; width: max-content; will-change: transform; }
+.styles-copy { display: flex; }
+.style-card { width: 15rem; flex: none; padding-right: 1.5rem; }
+@media (min-width: 640px) { .style-card { width: 19rem; } }
+.style-card h3 { margin-top: 1.25rem; font-size: 1.25rem; }
+.style-card p { margin-top: .5rem; font-size: .875rem; line-height: 1.6; color: var(--muted-fg); }
+.style-card a { display: inline-block; margin-top: .75rem; font-size: .8rem; font-weight: 500; color: var(--accent); text-underline-offset: 4px; }
+.ctrls { margin-top: 1.25rem; display: flex; justify-content: center; gap: .75rem; }
+.ctrl {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; transition: background .2s;
+}
+.ctrl:hover { background: var(--secondary); }
+.ctrl svg { width: 1.25rem; height: 1.25rem; }
+
+/* Imagem / espaço reservado */
+.ph { aspect-ratio: 4 / 5; width: 100%; max-width: 100%; border-radius: var(--radius); overflow: hidden; display: block; background: var(--secondary-soft); position: relative; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph svg.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph .ph-label {
+  position: absolute; left: .75rem; right: .75rem; bottom: .7rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted-fg); text-align: center; line-height: 1.4;
+}
+
+
+
+/* AVALIAÇÕES */
+.band-soft { background: var(--secondary-soft); border-block: 1px solid var(--border); }
+.reviews { margin-top: 2.5rem; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: none; }
+.reviews::-webkit-scrollbar { display: none; }
+.review {
+  flex: none; width: 86%; scroll-snap-align: start; min-height: 20rem; display: flex; flex-direction: column;
+  border: 1px solid var(--border); border-radius: .5rem; background: var(--card); padding: 1.5rem;
+}
+@media (min-width: 640px) { .review { width: calc(50% - .5rem); } }
+@media (min-width: 1024px) { .review { width: calc(33.333% - .667rem); } }
+.review-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; }
+.avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--secondary); color: var(--secondary-fg); font-size: .875rem; font-weight: 600; }
+.review h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.review time { display: block; margin-top: .2rem; font-size: .75rem; color: var(--muted-fg); }
+.g-badge { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); box-shadow: 0 1px 2px oklch(0.2 0.015 45 / .08); }
+.g-badge svg { width: 1rem; height: 1rem; }
+.stars { margin-top: 1.25rem; display: flex; gap: .125rem; color: var(--accent); }
+.stars svg { width: 1rem; height: 1rem; }
+.review p { margin-top: 1rem; font-size: .875rem; line-height: 1.65; }
+.reviews-foot { margin-top: 2.25rem; text-align: center; }
+.rating { margin: 0 auto; display: inline-flex; align-items: center; gap: .6rem; padding: .55rem 1.1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); text-decoration: none; }
+.rating:hover { border-color: var(--accent); }
+.rating-num { font-family: var(--font-body); font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; line-height: 1; font-variant-numeric: tabular-nums; }
+.rating-stars { display: flex; gap: .1rem; color: oklch(0.8 0.16 80); }
+.rating-stars svg { width: 1.15rem; height: 1.15rem; }
+.rating-count { font-size: .8rem; color: var(--muted-fg); }
+.rating-g { width: 1.5rem; height: 1.5rem; flex: none; }
+.link-accent { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; font-weight: 500; color: var(--accent); text-decoration: none; text-underline-offset: 4px; }
+.link-accent:hover { text-decoration: underline; }
+.small-muted { margin-top: .75rem; font-size: .75rem; color: var(--muted-fg); }
+
+
+/* FORMULÁRIO */
+.form-wrap { max-width: 36rem; margin: 0 auto; }
+form { margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+.row2 { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .row2 { grid-template-columns: 1fr 1fr; } }
+label { display: block; margin-bottom: .375rem; font-size: .875rem; font-weight: 500; }
+.campo-dica { margin: -.2rem 0 .5rem; font-size: .8rem; line-height: 1.45; color: var(--muted-fg); }
+input, select, textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); color: var(--foreground);
+  padding: .75rem 1rem; font: inherit; font-size: .875rem;
+}
+textarea { resize: vertical; min-height: 6rem; }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 2.5rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .9rem center; background-size: 1rem;
+}
+input::placeholder, textarea::placeholder { color: #6f6a61; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-error { font-size: .875rem; color: var(--destructive); }
+/* TROCA DE IDIOMA */
+.lang {
+  position: absolute; z-index: 3;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px));
+  display: flex; gap: .35rem; padding: .3rem; border-radius: 999px;
+  background: oklch(0.12 0.015 45 / .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.lang-btn {
+  display: inline-flex; align-items: center; gap: .4rem; height: 2rem; padding: 0 .35rem 0 .65rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid transparent; background: none; color: var(--hero-fg); opacity: .7; transition: opacity .2s, border-color .2s, background .2s;
+}
+.lang-code { font-size: .72rem; font-weight: 600; letter-spacing: .08em; }
+.lang-btn svg { display: block; width: 1.35rem; height: 1.35rem; border-radius: 999px; }
+.lang-btn:hover { opacity: 1; }
+.lang-btn[aria-pressed="true"] { opacity: 1; border-color: var(--gold); background: oklch(1 0 0 / .08); }
+@media (min-width: 768px) { .lang { top: calc(1.5rem + env(safe-area-inset-top, 0px)); } .lang-btn { height: 2.2rem; } }
+
+/* TELEFONE COM PAÍS */
+.tel-row { display: flex; gap: .5rem; }
+.tel-row input { flex: 1; min-width: 0; }
+.pais { position: relative; flex: none; display: flex; }
+.pais-btn {
+  display: flex; align-items: center; gap: .45rem; padding: 0 .7rem; min-height: 2.9rem;
+  border: 1px solid var(--border); border-radius: .5rem; background: var(--card); color: var(--foreground);
+  font: inherit; font-size: .875rem; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.pais-btn[aria-expanded="true"] { outline: 2px solid var(--accent); outline-offset: 3px; }
+.flag { display: inline-block; width: 1.4rem; height: .95rem; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px oklch(0.2 0.015 45 / .16); }
+.flag svg { display: block; width: 100%; height: 100%; }
+.flag.globo { width: 1.1rem; height: 1.1rem; border-radius: 50%; box-shadow: none; color: var(--muted-fg); }
+.pais-seta { width: .9rem; height: .9rem; fill: none; stroke: var(--muted-fg); stroke-width: 2; stroke-linecap: round; }
+.pais-lista {
+  position: absolute; z-index: 20; top: calc(100% + .35rem); left: 0; width: min(19rem, calc(100vw - 48px));
+  max-height: 17rem; overflow-y: auto; margin: 0; padding: .3rem; list-style: none;
+  background: var(--card); border: 1px solid var(--border); border-radius: .6rem;
+  box-shadow: 0 12px 30px oklch(0.2 0.015 45 / .18);
+}
+.pais-lista:focus { outline: none; }
+.pais-lista li { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: .4rem; cursor: pointer; font-size: .875rem; line-height: 1.3; }
+.pais-lista li:hover, .pais-lista li.ativo { background: var(--secondary-soft); }
+.pais-lista li[aria-selected="true"] { font-weight: 500; }
+.pais-lista .ddi { margin-left: auto; padding-left: .5rem; color: var(--muted-fg); font-variant-numeric: tabular-nums; }
+
+.btn-block { width: 100%; padding-block: 1rem; white-space: normal; }
+.btn-block:hover { transform: scale(1.02); }
+.sent {
+  border: 1px solid var(--border); border-radius: .5rem; background: var(--card); padding: 1.25rem; text-align: center;
+  display: grid; gap: .75rem; justify-items: center;
+}
+.sent p { font-size: .875rem; color: var(--muted-fg); line-height: 1.6; }
+.btn-wa { background: oklch(0.55 0.15 150); color: oklch(1 0 0); font-size: 1rem; letter-spacing: .06em; padding-block: 1.1rem; }
+.btn-wa .icon-wa { width: 1.4rem; height: 1.4rem; }
+.btn-wa:disabled { opacity: .8; cursor: wait; transform: none; }
+@media (max-width: 440px) { .btn-wa { font-size: .85rem; letter-spacing: .03em; gap: .6rem; padding-inline: 1rem; } .btn-wa .icon-wa { width: 1.25rem; height: 1.25rem; } }
+
+/* MENU DO TOPO (versão estúdio) */
+.topnav {
+  position: absolute; z-index: 3; top: calc(1rem + env(safe-area-inset-top, 0px));
+  left: max(16px, calc(env(safe-area-inset-left, 0px) + 16px));
+  display: none; gap: 1.5rem; padding: .55rem 1.1rem; border-radius: 999px;
+  background: oklch(0.12 0.015 45 / .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.topnav a { font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--hero-muted); text-decoration: none; }
+.topnav a:hover { color: var(--hero-fg); }
+@media (min-width: 900px) { .topnav { display: flex; top: calc(1.5rem + env(safe-area-inset-top, 0px)); } }
+.hero-ctas { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+@media (min-width: 900px) { .hero-ctas { justify-content: flex-start; } }
+.btn-ghost { background: transparent; color: var(--hero-fg); box-shadow: inset 0 0 0 1px oklch(0.98 0.008 75 / .45); }
+.hero-info { margin-top: 1.5rem; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--hero-muted); }
+
+/* ARTISTAS: um bloco por artista (computador: dados à esquerda, carrossel de trabalhos à direita) */
+.grid-art { margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+.artist {
+  min-width: 0; display: grid; gap: 1.25rem; padding: 1rem; border-radius: 1.25rem;
+  background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px oklch(0.2 0.006 80 / .05);
+}
+.artist-info { min-width: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .25rem 1rem; align-items: center; }
+.artist-info .ph { grid-row: span 2; aspect-ratio: 1 / 1; border-radius: .9rem; background: oklch(0.84 0.006 250); }
+.artist-info .ph img { object-position: 50% 15%; }
+.artist h3 { font-size: 1.45rem; line-height: 1.15; align-self: end; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.artist .esp { align-self: start; font-size: .7rem; line-height: 1.45; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.artist-acts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; }
+.ig-btn {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .85rem; color: #fff;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  transition: transform .2s; box-shadow: 0 2px 8px oklch(0.55 0.2 0 / .25);
+}
+.ig-btn:hover { transform: scale(1.06); }
+.ig-btn svg { width: 1.35rem; height: 1.35rem; }
+.wa-dot { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #25d366; color: #fff; flex: none; }
+.wa-dot svg { width: 1rem; height: 1rem; }
+.artist .btn { padding-left: .5rem; }
+.artist .btn { height: 2.75rem; padding: 0 1rem; font-size: .72rem; letter-spacing: .06em; white-space: nowrap; overflow: hidden; }
+.artist .btn .icon { width: 1rem; height: 1rem; }
+.works-wrap { position: relative; min-width: 0; }
+.works { display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: .9rem; }
+.works::-webkit-scrollbar { display: none; }
+.works > .work { flex: 0 0 calc((100% - .6rem) / 1.6); min-width: 0; scroll-snap-align: start; }
+.works .ph { aspect-ratio: 4 / 5; border-radius: .9rem; }
+.works-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 0;
+  display: none; place-items: center; background: oklch(0.98 0.004 85 / .92); color: var(--foreground); cursor: pointer; box-shadow: 0 2px 10px oklch(0 0 0 / .18);
+}
+.works-nav svg { width: 1.1rem; height: 1.1rem; }
+.works-nav.prev { left: .5rem; } .works-nav.next { right: .5rem; }
+@media (min-width: 900px) {
+  .artist { grid-template-columns: 17rem minmax(0, 1fr); gap: 1.75rem; padding: 1.25rem; align-items: center; }
+  .artist-left { display: grid; gap: 1.1rem; align-content: center; }
+  .artist-info { grid-template-columns: 1fr; gap: 0; }
+  .artist-info .ph { grid-row: auto; aspect-ratio: 3 / 2; margin-bottom: 1rem; }
+  .artist h3 { font-size: 1.6rem; }
+  .artist .esp { margin-top: .35rem; min-height: 2.9em; }
+  .works > .work { flex-basis: calc((100% - 1.2rem) / 3); }
+  .works-nav { display: grid; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .artist { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+  .artist-left { display: grid; gap: .9rem; align-content: center; }
+  .artist-info { grid-template-columns: 1fr; gap: 0; }
+  .artist-info .ph { grid-row: auto; aspect-ratio: 3 / 2; margin-bottom: .75rem; }
+  .artist h3 { font-size: 1.35rem; }
+  .artist .esp { margin-top: .25rem; min-height: 2.9em; }
+  .artist .btn { font-size: .64rem; letter-spacing: .02em; padding: 0 .5rem 0 .4rem; gap: .4rem; }
+  .artist .wa-dot { width: 1.45rem; height: 1.45rem; }
+  .works > .work { flex-basis: calc((100% - 1.2rem) / 2.2); }
+  .works-nav { display: grid; width: 2rem; height: 2rem; }
+}
+@media (min-width: 600px) {
+  .artist { align-items: stretch; }
+  .works-wrap { align-self: stretch; }
+  .works { position: absolute; inset: 0; height: 100%; }
+  .works > .work { flex: 0 0 auto; height: 100%; aspect-ratio: 4 / 5; }
+  .works .ph { height: 100%; width: 100%; aspect-ratio: auto; }
+}
+@media (max-width: 400px) { .artist .btn { font-size: .64rem; letter-spacing: .02em; gap: .4rem; padding: 0 .5rem 0 .35rem; } .artist .wa-dot { width: 1.4rem; height: 1.4rem; } }
+@media (max-width: 599px) { .artist-left { display: contents; } .artist-info { order: 1; } .works-wrap { order: 2; } .artist-acts { order: 3; } }
+.style-card .por { margin-top: .4rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+
+/* O ESTÚDIO */
+.studio { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 900px) { .studio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
+.studio-copy h2 { font-size: 1.875rem; line-height: 1.15; }
+@media (min-width: 768px) { .studio-copy h2 { font-size: 2.25rem; } }
+.studio-copy > p { margin-top: 1.25rem; line-height: 1.7; color: var(--muted-fg); }
+.studio-info { margin: 1.75rem 0 0; padding: 0; list-style: none; display: grid; gap: .9rem; }
+.studio-info li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; font-size: .9rem; line-height: 1.5; }
+.studio-info svg { width: 1.1rem; height: 1.1rem; margin-top: .15rem; color: var(--accent); }
+.studio-info b { display: block; font-weight: 500; }
+.studio-info span { color: var(--muted-fg); }
+.studio-car { min-width: 0; }
+.studio-gal { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: .75rem; }
+.studio-gal::-webkit-scrollbar { display: none; }
+.studio-gal > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.studio-gal .ph { aspect-ratio: 4 / 5; border-radius: .75rem; }
+.studio-nav { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .75rem; }
+.dots { display: flex; gap: .4rem; }
+.dot { width: .55rem; height: .55rem; padding: 0; border-radius: 999px; border: 0; background: var(--border); cursor: pointer; transition: background .2s, width .2s; }
+.dot[aria-current="true"] { width: 1.4rem; background: var(--accent); }
+.mapa { margin-top: 3rem; border-radius: .75rem; overflow: hidden; border: 1px solid var(--border); background: var(--secondary-soft); aspect-ratio: 16 / 9; }
+@media (max-width: 640px) { .mapa { aspect-ratio: 4 / 3; } }
+.mapa iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mapa-link { height: 100%; display: grid; place-content: center; justify-items: center; gap: .4rem; text-decoration: none; color: var(--foreground); }
+.mapa-link svg { width: 2rem; height: 2rem; color: var(--accent); }
+.mapa-link b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; }
+.mapa-link span { font-size: .85rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.mapa { aspect-ratio: auto; min-height: 14rem; }
+
+/* RODAPÉ */
+footer { border-top: 1px solid var(--border); }
+.foot-end { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; font-size: .75rem; color: var(--muted-fg); }
+.foot-end a { color: inherit; text-underline-offset: 3px; }
+.foot { padding-block: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; }
+.foot-brand { font-family: var(--font-display); font-size: 1.5rem; }
+.foot-row { display: flex; align-items: center; gap: .75rem; }
+.foot-ig-btn { width: 2.25rem; height: 2.25rem; border-radius: .7rem; }
+.foot-ig-btn svg { width: 1.15rem; height: 1.15rem; }
+.btn-google { padding-left: .5rem; }
+.g-dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: #fff; flex: none; }
+.g-dot svg { width: 1.05rem; height: 1.05rem; }
+.foot-links a { color: var(--muted-fg); transition: color .2s; }
+.foot-links a:hover { color: var(--foreground); }
+.foot-links svg { width: 1.25rem; height: 1.25rem; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .pf-item .ph { transition: none; }
+}
+
+/* ===== Acabamento premium (preto, dourado e branco) ===== */
+body { background: var(--background); }
+.ph { background: #161513; color: rgb(212 175 55 / .55); }
+.h2, .studio-copy h2, .form-wrap .h2 { color: #fff; }
+.h2::after, .studio-copy h2::after {
+  content: ""; display: block; width: 3.5rem; height: 1px; margin: 1rem auto 0;
+  background: var(--gold-grad);
+}
+.studio-copy h2::after { margin-left: 0; }
+.eyebrow, .hero-brand { color: var(--gold); }
+.band-card { background: var(--background); border-top: 1px solid var(--border); }
+.band-soft { background: linear-gradient(180deg, #0f0e0c 0%, #0a0a0a 100%); border-color: var(--border); }
+#artistas, #estudio { position: relative; }
+.btn { background: #0a0a0a; color: #f4f1ea; box-shadow: inset 0 0 0 1px rgb(212 175 55 / .55); transition: transform .2s, box-shadow .2s; }
+.btn:hover { box-shadow: inset 0 0 0 1px #d4af37, 0 0 18px rgb(212 175 55 / .25); }
+.btn-wa { background: oklch(0.55 0.15 150); color: #fff; box-shadow: none; }
+.btn-wa:hover { box-shadow: 0 0 18px oklch(0.55 0.15 150 / .35); }
+.artist { background: linear-gradient(160deg, #161513 0%, #0e0d0c 100%); border-color: var(--border); box-shadow: 0 10px 30px rgb(0 0 0 / .45); }
+.artist .esp { color: var(--gold); }
+.review { background: #131211; border-color: var(--border); }
+.avatar { background: var(--gold-grad); color: #111; }
+.g-badge { background: #fff; border-color: transparent; }
+.rating { background: #131211; border-color: var(--border); }
+.rating-count { color: var(--muted-fg); }
+.ctrl { background: #131211; border-color: var(--border); color: var(--gold); }
+.ctrl:hover { background: #1c1a15; }
+input, select, textarea, .pais-btn { background: #131211; border-color: rgb(212 175 55 / .25); color: #f4f1ea; }
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+select option { background: #131211; color: #f4f1ea; }
+.pais-lista { background: #131211; border-color: var(--border); box-shadow: 0 12px 30px rgb(0 0 0 / .6); }
+.pais-lista li:hover, .pais-lista li.ativo { background: #1c1a15; }
+.studio-info svg { color: var(--gold); }
+.dot { background: rgb(212 175 55 / .25); }
+.dot[aria-current="true"] { background: var(--gold-grad); }
+.mapa { background: linear-gradient(160deg, #161513 0%, #0e0d0c 100%); border-color: var(--border); }
+.mapa-link b { color: #fff; }
+.mapa-link span { color: var(--gold); }
+.mapa-link em { font-style: normal; font-size: .9rem; color: var(--muted-fg); text-align: center; max-width: 22rem; line-height: 1.5; padding: 0 1rem; }
+.works-nav { background: rgb(10 10 10 / .75); color: var(--gold); box-shadow: inset 0 0 0 1px rgb(212 175 55 / .45); }
+footer { background: #050505; border-color: var(--border); }
+.foot-brand { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.foot-end a { color: var(--muted-fg); }
+.topnav, .lang { background: rgb(0 0 0 / .55); box-shadow: inset 0 0 0 1px rgb(212 175 55 / .18); }
+.topnav a:hover { color: var(--gold); }
+.small-muted, .lead { color: var(--muted-fg); }
+.sent { background: #131211; }
+
+/* Avaliações no formato do Google */
+.review { min-height: 0; }
+.review .avatar-img { width: 2.75rem; height: 2.75rem; border-radius: 999px; object-fit: cover; display: block; background: #222; }
+.review .avatar-letra { color: #fff; font-size: 1.15rem; font-weight: 500; }
+.rev-meta { display: block; margin-top: .15rem; font-size: .75rem; color: var(--muted-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rev-linha { margin-top: 1rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.rev-linha .stars { margin: 0; color: #fbbc04; }
+.rev-linha time { margin: 0; font-size: .8rem; color: var(--muted-fg); }
+.rev-nova { font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .45rem; border-radius: .3rem; background: rgb(212 175 55 / .15); color: var(--gold); }
+.review p { margin-top: .75rem; }
+.rev-fotos { margin-top: auto; padding-top: 1rem; display: flex; gap: .5rem; }
+.rev-foto { padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; border-radius: .6rem; overflow: hidden; display: block; }
+.rev-foto img { width: 100%; height: 11rem; object-fit: cover; object-position: 50% 35%; display: block; transition: transform .3s; }
+.rev-foto:hover img { transform: scale(1.04); }
+.rev-zoom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgb(0 0 0 / .9); padding: 1rem; cursor: zoom-out; }
+.rev-zoom img { max-width: min(92vw, 36rem); max-height: 86vh; border-radius: .75rem; box-shadow: 0 0 0 1px rgb(212 175 55 / .35); }
+.lb-x { position: absolute; top: calc(1rem + env(safe-area-inset-top, 0px)); right: 1rem; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 0; background: rgb(255 255 255 / .12); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.lb-x svg { width: 1.4rem; height: 1.4rem; }
+
+.works, #reviews, #studio-gal { cursor: grab; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.works.arrastando, #reviews.arrastando, #studio-gal.arrastando { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.works img, #reviews img, #studio-gal img { -webkit-user-drag: none; user-select: none; }
+
+.mapa.com-mapa { position: relative; aspect-ratio: 16 / 9; min-height: 18rem; }
+@media (max-width: 640px) { .mapa.com-mapa { aspect-ratio: 4 / 5; } }
+.mapa.com-mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.05); }
+.mapa-abrir {
+  position: absolute; left: 1rem; bottom: 1rem; z-index: 1; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .6rem 1rem; border-radius: 999px; background: rgb(10 10 10 / .88); color: #f4f1ea; text-decoration: none;
+  font-size: .8rem; font-weight: 500; box-shadow: inset 0 0 0 1px rgb(212 175 55 / .55), 0 6px 18px rgb(0 0 0 / .4);
+}
+.mapa-abrir svg { width: 1rem; height: 1rem; color: var(--gold); }
+</style>
+<meta property="og:title" content="Luzart Tattoo">
+<meta property="og:description" content="Estúdio de tatuagem e piercing no Centro de Florianópolis. Orçamento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="assets/banner-poster.webp">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<!-- Meta Pixel (opcional): cole aqui o código do seu pixel. Veja o README. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2.3a.6.6 0 0 1 1 0l2.6 5.4 5.9.8a.6.6 0 0 1 .3 1l-4.3 4.2 1 5.9a.6.6 0 0 1-.8.6L12 17.4l-5.3 2.8a.6.6 0 0 1-.8-.6l1-5.9-4.3-4.2a.6.6 0 0 1 .3-1l5.9-.8Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C8.85 3 3 8.73 3 15.77c0 2.25.6 4.44 1.75 6.36L3 28.5l6.57-1.69a13.2 13.2 0 0 0 6.47 1.67C23.23 28.48 29 22.75 29 15.71 29 8.73 23.23 3 16.04 3Zm7.59 18.02c-.32.88-1.88 1.69-2.61 1.79-.68.1-1.54.14-2.48-.15-.57-.18-1.3-.42-2.24-.82-3.94-1.67-6.52-5.57-6.72-5.83-.2-.26-1.6-2.09-1.6-3.99 0-1.9 1.01-2.83 1.37-3.22.36-.39.78-.49 1.05-.49h.75c.24 0 .56-.09.88.65.32.75 1.1 2.64 1.2 2.83.1.2.16.42.03.68-.13.26-.2.42-.39.65-.2.23-.41.51-.59.68-.2.2-.4.41-.17.8.23.39 1.02 1.64 2.19 2.66 1.5 1.31 2.77 1.72 3.16 1.92.39.2.62.16.85-.1.23-.26.98-1.12 1.24-1.51.26-.39.52-.33.88-.2.36.13 2.29 1.06 2.68 1.25.39.2.65.29.75.46.1.16.1.94-.22 1.82Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <nav class="lang" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+    <button type="button" class="lang-btn" data-lang="pt" aria-label="Português" title="Português" aria-pressed="true"><span class="lang-code">PT</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#009c3b"/><path d="M16 5.5 29.5 16 16 26.5 2.5 16Z" fill="#ffdf00"/><circle cx="16" cy="16" r="6" fill="#002776"/><path d="M10.2 14.9c3.9-1 8.2-.4 11.5 1.9" fill="none" stroke="#fff" stroke-width="1.2"/></svg></button>
+    <button type="button" class="lang-btn" data-lang="en" aria-label="English" title="English" aria-pressed="false"><span class="lang-code">EN</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#fff"/><g fill="#b22234"><rect y="0.00" width="32" height="2.46"/><rect y="4.92" width="32" height="2.46"/><rect y="9.85" width="32" height="2.46"/><rect y="14.77" width="32" height="2.46"/><rect y="19.69" width="32" height="2.46"/><rect y="24.62" width="32" height="2.46"/><rect y="29.54" width="32" height="2.46"/></g><rect width="15" height="17.23" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.8" cy="3" r=".85"/><circle cx="6.3" cy="3" r=".85"/><circle cx="9.8" cy="3" r=".85"/><circle cx="13.1" cy="3" r=".85"/><circle cx="2.8" cy="7.3" r=".85"/><circle cx="6.3" cy="7.3" r=".85"/><circle cx="9.8" cy="7.3" r=".85"/><circle cx="13.1" cy="7.3" r=".85"/><circle cx="2.8" cy="11.6" r=".85"/><circle cx="6.3" cy="11.6" r=".85"/><circle cx="9.8" cy="11.6" r=".85"/><circle cx="13.1" cy="11.6" r=".85"/><circle cx="2.8" cy="15" r=".85"/><circle cx="6.3" cy="15" r=".85"/><circle cx="9.8" cy="15" r=".85"/><circle cx="13.1" cy="15" r=".85"/></g></svg></button>
+    <button type="button" class="lang-btn" data-lang="es" aria-label="Español" title="Español" aria-pressed="false"><span class="lang-code">ES</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#74acdf"/><rect y="10.67" width="32" height="10.67" fill="#fff"/><circle cx="16" cy="16" r="3" fill="#f6b40e" stroke="#85340a" stroke-width=".5"/></svg></button>
+  </nav>
+  <nav class="topnav" aria-label="Seções" data-i18n-attr="aria-label:nav.label">
+    <a href="#artistas" data-i18n="nav.artistas">Artistas</a>
+    <a href="#estudio" data-i18n="nav.estudio">Estúdio</a>
+    <a href="#orcamento" data-i18n="nav.orcamento">Orçamento</a>
+  </nav>
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="assets/banner-poster.webp" aria-hidden="true" tabindex="-1"><source src="assets/banner.mp4?v=hd" type="video/mp4"></video>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="hero-brand" data-marca>Luzart Tattoo</p>
+      <h1 data-i18n="hero.h1">Transformando histórias em arte</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Um time de artistas especialistas em realismo, fine line, delicadas coloridas e blackout, no Centro de Florianópolis.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band-card" id="estilos">
+    <div class="wrap section" style="padding-top:2.5rem">
+      <h2 class="h2" style="margin-bottom:2.5rem" data-i18n="styles.h2">Estilos de trabalho</h2>
+      <div id="styles" aria-label="Estilos de trabalho" data-i18n-attr="aria-label:styles.h2">
+        <div class="styles-viewport" id="styles-viewport"><div class="styles-track" id="styles-track"></div></div>
+        <div class="ctrls">
+          <button type="button" class="ctrl" id="styles-prev" aria-label="Estilo anterior" data-i18n-attr="aria-label:styles.prev"><svg><use href="#i-left"/></svg></button>
+          <button type="button" class="ctrl" id="styles-next" aria-label="Próximo estilo" data-i18n-attr="aria-label:styles.next"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="artistas">
+    <h2 class="h2" data-i18n="art.h2">Nossos artistas</h2>
+    <p class="lead" data-i18n="art.lead">Cada artista tem a sua especialidade. Escolha quem combina com a sua ideia ou deixe que a gente indique.</p>
+    <div class="grid-art" id="artists-grid"></div>
+  </section>
+
+
+
+  <section class="band-soft" id="avaliacoes">
+    <div class="wrap section">
+      <div style="max-width:42rem;margin:0 auto;text-align:center">
+        <a class="rating" href="#" data-link="google" target="_blank" rel="noopener noreferrer" aria-label="Nota 5,0 de 5 no Google, com 40 avaliações" data-i18n-attr="aria-label:rev.rating">
+          <svg class="rating-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          <span class="rating-num" data-i18n="rev.num">5,0</span>
+          <span class="rating-stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <span class="rating-count" data-i18n="rev.count">40 avaliações</span>
+        </a>
+        <h2 class="eyebrow" style="margin-top:.75rem;font-family:var(--font-body)" data-i18n="rev.eyebrow">Avaliações do Google</h2>
+        <p class="lead" style="max-width:none" data-i18n="rev.lead">O que as clientes contam depois de tatuar com a artista.</p>
+      </div>
+      <div id="reviews-box">
+        <div class="reviews" id="reviews" aria-label="Avaliações de clientes" data-i18n-attr="aria-label:rev.list"></div>
+        <div class="ctrls" style="margin-top:1rem">
+          <button type="button" class="ctrl" id="rev-prev" aria-label="Avaliação anterior" data-i18n-attr="aria-label:rev.prev"><svg><use href="#i-left"/></svg></button>
+          <button type="button" class="ctrl" id="rev-next" aria-label="Próxima avaliação" data-i18n-attr="aria-label:rev.next"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="reviews-foot">
+        <a class="btn btn-google" href="#" data-link="google-avaliar" target="_blank" rel="noopener noreferrer"><span class="g-dot"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span data-i18n="rev.avaliar">Avaliar no Google</span></a>
+        <p class="small-muted" id="rev-traduzido" data-i18n="rev.translated" hidden></p>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="estudio">
+    <div class="studio">
+      <div class="studio-copy">
+        <p class="eyebrow" data-i18n="st.eyebrow">O estúdio</p>
+        <h2 style="margin-top:.75rem" data-i18n="st.h2">Um espaço pensado para você</h2>
+        <p data-i18n="st.p1">Localizado no coração de Florianópolis, o {marca} é referência em tatuagem na cidade.</p>
+        <p data-i18n="st.p2">Reunimos artistas experientes, equipamentos de alta qualidade e um ambiente acolhedor, para que cada cliente seja atendido com exclusividade do primeiro contato até a cicatrização.</p>
+        <ul class="studio-info">
+          <li><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b data-i18n="st.local.t">Centro de Florianópolis</b><span id="st-endereco" data-i18n="st.local.d">R. dos Ilhéus, 38 - Centro, Florianópolis - SC, 88010-560</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-cal"/></svg><div><b data-i18n="st.agenda.t">Atendimento com hora marcada</b><span data-i18n="st.agenda.d">Agende sua visita pelo WhatsApp, conforme a disponibilidade de cada artista.</span></div></li>
+        </ul>
+      </div>
+      <div class="studio-car" id="studio-car" aria-roledescription="carrossel" aria-label="Fotos do estúdio" data-i18n-attr="aria-label:st.fotos">
+        <div class="studio-gal" id="studio-gal" tabindex="0"></div>
+        <div class="studio-nav">
+          <button type="button" class="ctrl" id="st-prev" aria-label="Foto anterior" data-i18n-attr="aria-label:lb.prev"><svg><use href="#i-left"/></svg></button>
+          <div class="dots" id="st-dots"></div>
+          <button type="button" class="ctrl" id="st-next" aria-label="Próxima foto" data-i18n-attr="aria-label:lb.next"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="mapa" id="mapa"></div>
+  </section>
+
+  <section class="band-soft" id="orcamento" style="border-bottom:0">
+    <div class="wrap section">
+      <div class="form-wrap">
+        <h2 class="h2" data-i18n="form.h2">Faça seu orçamento</h2>
+        <p class="lead" style="max-width:none" data-i18n="form.lead">Preencha rapidinho e continue a conversa pelo WhatsApp com tudo já organizado.</p>
+        <form id="quote-form" novalidate>
+          <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div>
+            <label for="nome" data-i18n="form.nome">Seu nome</label>
+            <input id="nome" name="nome" required maxlength="100" autocomplete="name" placeholder="Como posso te chamar?" data-i18n-attr="placeholder:form.nome.ph">
+          </div>
+          <div>
+            <label for="whatsapp" data-i18n="form.whatsapp">Telefone de contato</label>
+            <p class="campo-dica" id="tel-dica" data-i18n="form.whatsapp.dica">O número para entrarmos em contato com você.</p>
+            <div class="tel-row">
+              <div class="pais" id="pais-wrap">
+                <button type="button" class="pais-btn" id="pais-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pais-lista" aria-label="País do telefone" data-i18n-attr="aria-label:form.pais">
+                  <span class="flag" id="pais-flag" aria-hidden="true"></span>
+                  <span id="pais-ddi">+55</span>
+                  <svg class="pais-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="pais-lista" id="pais-lista" role="listbox" tabindex="-1" aria-label="País do telefone" data-i18n-attr="aria-label:form.pais" hidden></ul>
+                <input type="hidden" id="pais" name="pais" value="BR">
+              </div>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" required aria-describedby="tel-dica" maxlength="15" placeholder="(48) 99999-9999">
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="local" data-i18n="form.local">Local do corpo</label>
+              <select id="local" name="local" required></select>
+            </div>
+            <div>
+              <label for="tamanho" data-i18n="form.tamanho">Tamanho aproximado</label>
+              <select id="tamanho" name="tamanho" required></select>
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="estilo" data-i18n="form.estilo">Estilo da tatuagem</label>
+              <select id="estilo" name="estilo" required></select>
+            </div>
+            <div>
+              <label for="artista" data-i18n="form.artista">Artista de preferência</label>
+              <select id="artista" name="artista"></select>
+            </div>
+          </div>
+          <div>
+            <label for="investimento" data-i18n="form.investimento">Qual o seu orçamento para essa tatuagem?</label>
+            <select id="investimento" name="investimento" required></select>
+          </div>
+          <div>
+            <label for="ideia" data-i18n="form.ideia">Ideia da tatuagem</label>
+            <textarea id="ideia" name="ideia" required rows="3" maxlength="1000" placeholder="Conte o que você imagina: tema, referências, significado…" data-i18n-attr="placeholder:form.ideia.ph"></textarea>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-block btn-wa" id="submit-btn"><svg class="icon icon-wa"><use href="#i-wa"/></svg><span id="submit-label" data-i18n="form.submit">Quero receber meu orçamento</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-row">
+      <p class="foot-brand" data-marca>Luzart Tattoo</p>
+      <a class="ig-btn foot-ig-btn" href="#" data-link="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-i18n-attr="aria-label:foot.ig"><svg><use href="#i-ig"/></svg></a>
+    </div>
+    <p class="small-muted" style="margin:0" data-i18n="foot.local">R. dos Ilhéus, 38 - Centro, Florianópolis - SC</p>
+    <div class="foot-end">
+      <span>© <span id="year">2026</span> <span data-marca>Luzart Tattoo</span>. <span data-i18n="foot.rights">Todos os direitos reservados.</span></span>
+      <a href="#" data-link="privacidade" id="foot-priv" data-i18n="foot.priv">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO DO SITE — comece por aqui (veja também o README).
+   Fotos: coloque os arquivos em assets/ e preencha "imagem"/"src" com o caminho,
+   por exemplo "assets/portfolio-01.webp". Vazio = desenho provisório "Foto a adicionar".
+   ===================================================================== */
+const site = {
+  marca: "Luzart Tattoo",              /* aparece no topo, no rodapé, na aba do navegador e nos textos com {marca} */
+  instagram: "https://www.instagram.com/studio_luzart/",
+  instagramUsuario: "@studio_luzart",
+  google: "https://search.google.com/local/reviews?placeid=ChIJ7xun7lFJJ5URtx9W7X3fhfk",   /* lista de avaliações */
+  mapaLink: "https://www.google.com/maps/search/?api=1&query=Luzart%20Tattoo%2C%20R.%20dos%20Ilh%C3%A9us%2C%2038%20-%20Centro%2C%20Florian%C3%B3polis%20-%20SC%2C%2088010-560&query_place_id=ChIJ7xun7lFJJ5URtx9W7X3fhfk", /* abre o app do Maps no celular */
+  endereco: "R. dos Ilhéus, 38 - Centro, Florianópolis - SC, 88010-560",
+  googleAvaliar: "https://search.google.com/local/writereview?placeid=ChIJ7xun7lFJJ5URtx9W7X3fhfk", /* link direto para deixar avaliação */                         /* link do perfil do estúdio no Google (avaliações) */
+  privacidade: "https://luzarttattoo.com.br/privacy-policy",
+  /* WhatsApp que recebe TODOS os orçamentos do formulário (Rafael Luz). Os botões dos artistas usam o WhatsApp de cada um. */
+  whatsappBase: "https://wa.me/5548988052002",
+  /* mapa do Google: endereço de incorporação (Google Maps → Compartilhar → Incorporar um mapa → só o link do src) */
+  /* mapa interativo: localização exata do estúdio (coordenadas do Google Maps do estúdio) */
+  mapa: "https://maps.google.com/maps?q=Luzart%20Tattoo%2C%20R.%20dos%20Ilh%C3%A9us%2C%2038%20-%20Centro%2C%20Florian%C3%B3polis%20-%20SC%2C%2088010-560&t=m&z=17&hl=pt-BR&output=embed",
+  /* webhook (Make, Zapier, n8n…): recebe cada campo do formulário separado. Vazio = não envia. */
+  webhook: "",
+  marquee: ["TATUAGEM", "REALISMO", "FINE LINE", "BLACKOUT", "PIERCING", "FLORIANÓPOLIS"],
+
+  /* ARTISTAS — id: sem espaço e sem acento (liga o artista ao portfólio e ao formulário).
+     tatua: false = não aparece no formulário de tatuagem (ex.: body piercer); o botão do card abre o WhatsApp direto. */
+  /* trabalhos: fotos do carrossel de cada artista (4:5). Vazio = quadros "Foto a adicionar". */
+  artistas: [
+    { id: "rafael",  nome: "Rafael Luz", especialidade: "Hiper-realismo preto e cinza", instagram: "https://www.instagram.com/luzart_tattoo/", whatsapp: "5548988052002", foto: "assets/artista-rafael.webp", motivo: "sol", trabalhos: ["assets/rafael-01.webp", "assets/rafael-02.webp", "assets/rafael-03.webp", "assets/rafael-04.webp", "assets/rafael-05.webp", "assets/rafael-06.webp", "assets/rafael-07.webp"] },
+    { id: "damisel", nome: "Damisel", especialidade: "Realismo colorido", instagram: "https://www.instagram.com/dami_tattoo/", whatsapp: "5548991401511", foto: "assets/artista-damisel.webp", motivo: "floral", trabalhos: ["assets/damisel-04.webp", "assets/damisel-03.webp", "assets/estilo-realismo-colorido.webp", "assets/damisel-01.webp", "assets/damisel-02.webp", "assets/damisel-05.webp", "assets/damisel-06.webp"] },
+    { id: "julia",   nome: "Julia", especialidade: "Traços finos", instagram: "https://www.instagram.com/brigidainktattoo/?hl=en", whatsapp: "5547991462215", foto: "assets/artista-julia.webp", motivo: "ramo", trabalhos: ["assets/julia-01.webp", "assets/julia-02.webp", "assets/julia-03.webp", "assets/julia-04.webp", "assets/julia-05.webp", "assets/julia-06.webp"] },
+    { id: "vanessa", nome: "Vanessa", especialidade: "Traços finos", instagram: "https://www.instagram.com/vanessa_tatto", whatsapp: "5543996014684", foto: "assets/artista-vanessa.webp", motivo: "linhas", trabalhos: ["assets/vanessa-01.webp", "assets/vanessa-02.webp", "assets/vanessa-03.webp", "assets/vanessa-04.webp", "assets/vanessa-05.webp", "assets/vanessa-06.webp"] },
+    { id: "cami",    nome: "Cami", especialidade: "Delicadas e coloridas", instagram: "https://www.instagram.com/camitattoo_br?igsh=bnB3ZW1oZHBhdWls", whatsapp: "5548992216161", foto: "assets/artista-cami.webp", motivo: "lua", trabalhos: ["assets/cami-01.webp", "assets/cami-02.webp", "assets/cami-03.webp", "assets/cami-04.webp", "assets/cami-05.webp", "assets/cami-06.webp"] },
+    { id: "hands",   nome: "Hands", especialidade: "Blackout | Suminagashi", instagram: "https://www.instagram.com/inkedbyhand__?igsh=MXFhZ2s2aGs5MXNpZA%3D%3D", whatsapp: "5548988695135", foto: "assets/artista-hands.webp", motivo: "geo", trabalhos: ["assets/hands-01.webp", "assets/hands-02.webp", "assets/hands-03.webp", "assets/hands-04.webp", "assets/hands-05.webp"] },
+    { id: "cwnha",   nome: "Cwnha", especialidade: "Body piercer", instagram: "https://www.instagram.com/cwnhapiercer?igsh=N2htNHU2bzQwZmU2", whatsapp: "5551996470333", foto: "assets/artista-cwnha.webp", motivo: "sol", tatua: false, trabalhos: ["assets/cwnha-01.webp", "assets/cwnha-02.webp", "assets/cwnha-03.webp", "assets/cwnha-04.webp", "assets/cwnha-05.webp", "assets/cwnha-06.webp", "assets/cwnha-07.webp"] },
+  ],
+
+  /* cards do carrossel de estilos. artistas: ids de quem faz o estilo. form: opção marcada no formulário ao clicar */
+  estilos: [
+    { titulo: "Hiper-realismo preto e cinza", texto: "Tatuagens realistas em preto e cinza: retratos, animais, leões, relógios e cenas com luz e sombra que parecem fotografia. Ideal para fechamento de braço, antebraço e costas.", form: "Realismo preto e cinza", imagem: "assets/estilo-realismo-pb.webp", alt: "Fechamento de braço em realismo preto e cinza com anjo e deus grego" },
+    { titulo: "Retratos realistas", texto: "Tatuagens de retrato realista: rostos de pessoas queridas, familiares, ídolos e pets com fidelidade de expressão, em preto e cinza. Homenagens que eternizam quem você ama.", form: "Realismo preto e cinza", imagem: "assets/estilo-retratos.webp", alt: "Tatuagem de retrato realista em preto e cinza na perna" },
+    { titulo: "Realismo colorido", texto: "Tatuagens coloridas realistas: flores, retratos, animais e composições com cores vivas e transições suaves, feitas para durar na pele.", form: "Realismo colorido", imagem: "assets/estilo-realismo-colorido.webp", alt: "Tatuagem colorida de fênix na perna" },
+    { titulo: "Full color", texto: "Tatuagens full color: cores intensas e vibrantes do início ao fim, com contraste forte, composições autorais e retratos coloridos que se destacam na pele. Ideal para coxa, braço e panturrilha.", form: "Full color", imagem: "assets/estilo-full-color.webp", alt: "Tatuagem full color de retrato feminino com capacete na coxa" },
+    { titulo: "Traços finos", texto: "Tatuagens fine line em traços finos: florais, frases, nomes, datas e desenhos minimalistas para pulso, costela, antebraço e ombro.", form: "Fine line", imagem: "assets/estilo-fine-line.webp", alt: "Tatuagem fine line de caveira com flores no antebraço" },
+    { titulo: "Delicadas e coloridas", texto: "Tatuagens delicadas e coloridas: pequenas, femininas e cheias de cor, como flores, borboletas e desenhos fofos com traço leve.", form: "Delicadas e coloridas", imagem: "assets/estilo-delicadas-coloridas.webp", alt: "Tatuagem colorida de globo com paisagem e flores" },
+    { titulo: "Blackout | Suminagashi", texto: "Tatuagens blackout e suminagashi: grandes áreas em preto, cobertura de tatuagens antigas (cover-up) e texturas orgânicas inspiradas na pintura japonesa.", form: "Blackout | Suminagashi", imagem: "assets/estilo-blackout.webp", alt: "Tatuagem blackout cobrindo o antebraço" },
+    { titulo: "Piercing", texto: "Piercing em Florianópolis: orelha (helix, tragus, conch e lóbulo), nariz, septo e umbigo, com joias selecionadas e aplicação segura por body piercer profissional.", form: "", imagem: "assets/estilo-piercing.webp", alt: "Orelha com vários piercings: helix, tragus e lóbulo" },
+  ],
+
+
+  /* fotos do espaço (a primeira aparece maior) */
+  estudioFotos: [
+    { src: "assets/estudio-01.webp", alt: "Recepção do estúdio Luzart Tattoo com o logo na parede" },
+    { src: "assets/estudio-02.webp", alt: "Entrada do estúdio com espelho e parede em arco preto" },
+    { src: "assets/estudio-03.webp", alt: "Quadros com desenhos autorais na parede do estúdio" },
+    { src: "assets/estudio-04.webp", alt: "Sala de tatuagem com macas e iluminação" },
+  ],
+
+  /* avaliações de exemplo: troque pelos depoimentos reais do Google (e pelas traduções em I18N_LISTAS) */
+  /* avaliações reais do Google. foto: foto de perfil (ou vazio + cor para avatar de letra). trabalhos: fotos enviadas na avaliação */
+  avaliacoes: [
+    { nome: "Igor Pzr", foto: "assets/rev-igor.webp", total: 5, fotos: 3, tempo: "10 meses atrás", texto: "atendimento muito bom, arte muito bem feita e trabalhada", trabalhos: ["assets/rev-trab-igor.webp"] },
+    { nome: "Of hype", cor: "#7b1fa2", total: 2, fotos: 1, tempo: "3 meses atrás", texto: "Sem dúvidas o melhor da região 👏🏽 ...", trabalhos: ["assets/rev-trab-ofhype.webp"] },
+    { nome: "Everton Roberto Dos Santos", foto: "assets/rev-everton.webp", guia: true, total: 5, fotos: 10, tempo: "7 meses atrás", texto: "Parabéns irmão pelo profissionalismo, sucesso sempre p vc nota 10", trabalhos: ["assets/rev-trab-everton.webp"] },
+    { nome: "Wesley Da Silva", foto: "assets/rev-wesley.webp", guia: true, total: 66, fotos: 4, tempo: "4 semanas atrás", texto: "Foi uma sessão bem descontraída e agradável, fui muito bem recebido até o fim da sessão da tattoo, não tenho palavras para agradecer, pois ficou até melhor do que eu queria, agradeço de coração" },
+    { nome: "Alexandre Carvalho", cor: "#7e57c2", total: 7, tempo: "2 semanas atrás", nova: true, texto: "Profissional extremamente competente, superou, em muito, minhas expectativas..." },
+    { nome: "Eduardo Calvelhe", cor: "#78909c", total: 10, tempo: "2 meses atrás", texto: "Excelente a arte (tattoo) feita no meu antebraço. Fiel ao que foi proposto! O Rafael além de ser um ótimo artista é um ótimo profissional!\nMuito obrigado! A tattoo ficou irada!" },
+    { nome: "Diego Todescatto", foto: "assets/rev-diego.webp", guia: true, total: 17, tempo: "3 meses atrás", texto: "O Rafael é um profissional top! Conseguiu tatuar exatamente o que eu queria e ficou muito linda! Indico muito 👏 parabéns e obrigado ..." },
+    { nome: "Mariela Ramos", foto: "assets/rev-mariela.webp", total: 1, tempo: "4 meses atrás", texto: "Profissional incrível. De todas as perfurações que fiz, a que melhor cicatrizou foi com a Nádia. Agora já fiz três perfurações com ela e pretendo fazer as próximas. Ótimo atendimento e valor justo." },
+    { nome: "Marco antonio da silva", foto: "assets/rev-marco.webp", total: 7, tempo: "3 meses atrás", texto: "Excelente profissional , minha tatuagem ficou perfeita, recomendo , 👍👍👍 ..." },
+    { nome: "O L Y M P Ë A", foto: "assets/rev-olympea.webp", total: 1, fotos: 8, tempo: "4 meses atrás", texto: "Trabalho impecável, parabéns pelo atendimento e o Resultado ficou Melhor do que Imaginei 🙏🏽 Realismo Nota 10 ⭐ ..." },
+  ],
+  investimentos: ["Até R$ 500", "De R$ 500 a R$ 1.000", "De R$ 1.000 a R$ 2.000", "De R$ 2.000 a R$ 4.000", "Acima de R$ 4.000"],
+  locais: ["Braço", "Antebraço", "Mão", "Perna", "Costas", "Peito", "Costela", "Barriga", "Pescoço", "Orelha", "Nariz", "Umbigo", "Outros"],
+  estilosForm: ["Realismo preto e cinza", "Realismo colorido", "Full color", "Fine line", "Delicadas e coloridas", "Blackout | Suminagashi", "Cobertura (cover-up)", "Piercing", "Outros"],
+  tamanhos: ["Abaixo de 5 cm", "De 5 a 10 cm", "De 10 a 15 cm", "De 15 a 20 cm", "Acima de 20 cm", "Fechamento (braço, perna ou costas)"],
+};
+
+/* ===== IDIOMAS (pt / en / es) ===== */
+const I18N = {
+  pt: {
+    "form.pais": "País do telefone", "form.outroPais": "Outro país", "form.moedaNota": "Valores aproximados, convertidos de reais (R$).",
+    "err.phoneIntl": "Digite o número de celular completo.", "err.phoneXX": "Digite o número com o código do país. Ex.: +44 7700 900123",
+    "ph.label": "Foto a adicionar", "lang.label": "Idioma",
+    "meta.desc": "Estúdio de tatuagem e piercing no Centro de Florianópolis. Conheça os artistas da {marca} e peça seu orçamento pelo WhatsApp.",
+    "nav.label": "Seções", "nav.artistas": "Artistas", "nav.trabalhos": "Trabalhos", "nav.estudio": "Estúdio", "nav.orcamento": "Orçamento",
+    "hero.alt": "Estúdio {marca}",
+    "hero.h1": "Transformando histórias em arte",
+    "hero.sub": "Um time de artistas especialistas em realismo, fine line, delicadas coloridas e blackout, no Centro de Florianópolis.",
+    "hero.cta": "Pedir orçamento", "hero.cta2": "Conhecer os artistas",
+    "styles.h2": "Estilos do estúdio", "styles.prev": "Estilo anterior", "styles.next": "Próximo estilo", "styles.por": "Com", "styles.link": "Orçar este estilo",
+    "art.h2": "Nossos artistas", "art.lead": "Cada artista tem a sua especialidade. Escolha quem combina com a sua ideia ou deixe que a gente indique.",
+    "art.foto": "Foto de {nome}", "art.ig": "Instagram", "art.ver": "Ver trabalhos", "art.orcar": "Orçar com {nome}", "art.piercing": "Agendar piercing",
+    "art.wa": "Olá, {nome}! Vim através do site da {marca} e quero fazer o meu orçamento.",
+    "pf.h2": "Trabalhos recentes", "pf.cta": "Quero fazer minha tatuagem", "pf.zoom": "Ampliar:",
+    "pf.filtro": "Filtrar por artista", "pf.todos": "Todos", "pf.vazio": "Em breve, novos trabalhos deste artista.", "pf.alt": "Tatuagem feita por {nome}",
+    "rev.rating": "Nota 5,0 de 5 no Google, com 252 avaliações", "rev.num": "5,0", "rev.count": "252 avaliações",
+    "rev.eyebrow": "Avaliações do Google", "rev.lead": "O que os clientes contam depois de tatuar na {marca}.",
+    "rev.list": "Avaliações de clientes", "rev.prev": "Avaliação anterior", "rev.next": "Próxima avaliação",
+    "rev.link": "Ver todas as avaliações no Google", "rev.avaliar": "Avaliar no Google", "rev.translated": "",
+    "rev.badge": "Avaliação do Google", "rev.guia": "Local Guide", "rev.aval1": "avaliação", "rev.avalN": "avaliações", "rev.foto1": "foto", "rev.fotoN": "fotos", "rev.nova": "Nova", "rev.ampliar": "Ampliar foto da avaliação de", "rev.stars": "5 de 5 estrelas",
+    "st.eyebrow": "O estúdio", "st.h2": "Um espaço pensado para você",
+    "st.p1": "Localizado no coração de Florianópolis, o {marca} é referência em tatuagem na cidade.",
+    "st.p2": "Reunimos artistas experientes, equipamentos de alta qualidade e um ambiente acolhedor, para que cada cliente seja atendido com exclusividade do primeiro contato até a cicatrização.",
+    "st.local.t": "Centro de Florianópolis", "st.local.d": "R. dos Ilhéus, 38 - Centro, Florianópolis - SC, 88010-560",
+    "st.agenda.t": "Atendimento com hora marcada", "st.agenda.d": "Agende sua visita pelo WhatsApp, conforme a disponibilidade de cada artista.",
+    "st.bio.t": "Biossegurança", "st.bio.d": "Material descartável, esterilização e um espaço climatizado e organizado.",
+    "st.alt": "Foto do estúdio {marca}", "st.fotos": "Fotos do estúdio", "st.mapaAbrir": "Abrir no Google Maps", "st.mapa": "Mapa com a localização do {marca}",
+    "form.h2": "Faça seu orçamento", "form.lead": "Preencha rapidinho e continue a conversa pelo WhatsApp com tudo já organizado. Os valores variam conforme estilo, tamanho e complexidade.",
+    "form.nome": "Seu nome", "form.nome.ph": "Como podemos te chamar?", "form.whatsapp": "Telefone de contato", "form.whatsapp.dica": "O número para entrarmos em contato com você.",
+    "form.local": "Local do corpo", "form.tamanho": "Tamanho aproximado", "form.estilo": "Estilo da tatuagem",
+    "form.artista": "Artista de preferência", "form.semPref": "Sem preferência",
+    "form.investimento": "Qual o seu orçamento para essa tatuagem?", "form.ideia": "Ideia da tatuagem",
+    "form.ideia.ph": "Conte o que você imagina: tema, referências, significado…",
+    "form.submit": "Quero receber meu orçamento", "form.continuar": "Continuar no WhatsApp", "form.sending": "Enviando…",
+    "err.nome": "Informe seu nome.", "err.phone": "Digite o DDD e o celular com o 9. Ex.: (48) 99999-9999",
+    "err.local": "Escolha o local do corpo.", "err.tamanho": "Escolha o tamanho aproximado.", "err.estilo": "Escolha o estilo da tatuagem.",
+    "err.investimento": "Escolha o seu orçamento para essa tatuagem.", "err.ideia": "Conte sua ideia de tatuagem.",
+    "wa.intro": "Olá, vim pelo site da {marca} e quero fazer o meu orçamento.",
+    "wa.introArt": "Olá, {nome}! Vim pelo site da {marca}, preenchi o formulário e quero fazer meu orçamento.",
+    "wa.nome": "Nome", "wa.whatsapp": "Telefone", "wa.local": "Local do corpo", "wa.tamanho": "Tamanho aproximado",
+    "wa.estilo": "Estilo", "wa.artista": "Artista", "wa.orcamento": "Orçamento", "wa.ideia": "Ideia",
+    "foot.ig": "Instagram da {marca}", "foot.rights": "Todos os direitos reservados.", "foot.local": "R. dos Ilhéus, 38 - Centro, Florianópolis - SC", "foot.priv": "Política de privacidade",
+    "lb.label": "Foto ampliada", "lb.close": "Fechar", "lb.prev": "Foto anterior", "lb.next": "Próxima foto",
+  },
+  en: {
+    "form.pais": "Phone country", "form.outroPais": "Other country", "form.moedaNota": "Approximate amounts, converted from Brazilian reais (R$).",
+    "err.phoneIntl": "Enter your full mobile number.", "err.phoneXX": "Enter the number with the country code. E.g.: +44 7700 900123",
+    "ph.label": "Photo to add", "lang.label": "Language",
+    "meta.desc": "Tattoo and piercing studio in downtown Florianópolis. Meet the artists at {marca} and request your quote on WhatsApp.",
+    "nav.label": "Sections", "nav.artistas": "Artists", "nav.trabalhos": "Work", "nav.estudio": "Studio", "nav.orcamento": "Quote",
+    "hero.alt": "{marca} studio",
+    "hero.h1": "Turning stories into art",
+    "hero.sub": "A team of artists specialized in realism, fine line, delicate color work and blackout, in downtown Florianópolis.",
+    "hero.cta": "Request a quote", "hero.cta2": "Meet the artists",
+    "styles.h2": "Studio styles", "styles.prev": "Previous style", "styles.next": "Next style", "styles.por": "By", "styles.link": "Quote this style",
+    "art.h2": "Our artists", "art.lead": "Each artist has their own specialty. Pick the one that fits your idea, or let us recommend someone.",
+    "art.foto": "Photo of {nome}", "art.ig": "Instagram", "art.ver": "See work", "art.orcar": "Quote with {nome}", "art.piercing": "Book a piercing",
+    "art.wa": "Hi, {nome}! I came through the {marca} website and I'd like to get a quote.",
+    "pf.h2": "Recent work", "pf.cta": "I want my tattoo", "pf.zoom": "Enlarge:",
+    "pf.filtro": "Filter by artist", "pf.todos": "All", "pf.vazio": "New work from this artist coming soon.", "pf.alt": "Tattoo by {nome}",
+    "rev.rating": "Rated 5.0 out of 5 on Google, with 252 reviews", "rev.num": "5.0", "rev.count": "252 reviews",
+    "rev.eyebrow": "Google reviews", "rev.lead": "What clients say after getting tattooed at {marca}.",
+    "rev.list": "Client reviews", "rev.prev": "Previous review", "rev.next": "Next review",
+    "rev.link": "See all reviews on Google", "rev.avaliar": "Review us on Google", "rev.translated": "Reviews shown in their original language (Portuguese).",
+    "rev.badge": "Google review", "rev.guia": "Local Guide", "rev.aval1": "review", "rev.avalN": "reviews", "rev.foto1": "photo", "rev.fotoN": "photos", "rev.nova": "New", "rev.ampliar": "Enlarge review photo from", "rev.stars": "5 out of 5 stars",
+    "st.eyebrow": "The studio", "st.h2": "A space designed for you",
+    "st.p1": "Located in the heart of Florianópolis, {marca} is a tattoo reference in the city.",
+    "st.p2": "We bring together experienced artists, high-quality equipment and a welcoming space, so every client gets exclusive care from the first contact through healing.",
+    "st.local.t": "Downtown Florianópolis", "st.local.d": "R. dos Ilhéus, 38 - Centro, Florianópolis - SC, 88010-560, Brazil",
+    "st.agenda.t": "By appointment only", "st.agenda.d": "Book your visit on WhatsApp, based on each artist's availability.",
+    "st.bio.t": "Biosafety", "st.bio.d": "Single-use materials, sterilization and an air-conditioned, organized space.",
+    "st.alt": "Photo of the {marca} studio", "st.fotos": "Studio photos", "st.mapaAbrir": "Open in Google Maps", "st.mapa": "Map showing the location of {marca}",
+    "form.h2": "Get your quote", "form.lead": "Fill it in quickly and continue the conversation on WhatsApp with everything already organized. Prices vary by style, size and complexity.",
+    "form.nome": "Your name", "form.nome.ph": "What should we call you?", "form.whatsapp": "Contact phone", "form.whatsapp.dica": "The number we'll use to get in touch with you.",
+    "form.local": "Body placement", "form.tamanho": "Approximate size", "form.estilo": "Tattoo style",
+    "form.artista": "Preferred artist", "form.semPref": "No preference",
+    "form.investimento": "What's your budget for this tattoo?", "form.ideia": "Tattoo idea",
+    "form.ideia.ph": "Tell us what you have in mind: theme, references, meaning…",
+    "form.submit": "Get my quote", "form.continuar": "Continue on WhatsApp", "form.sending": "Sending…",
+    "err.nome": "Please enter your name.", "err.phone": "Enter the area code and mobile number with the 9. E.g.: (48) 99999-9999",
+    "err.local": "Choose the body placement.", "err.tamanho": "Choose the approximate size.", "err.estilo": "Choose the tattoo style.",
+    "err.investimento": "Choose your budget for this tattoo.", "err.ideia": "Tell us your tattoo idea.",
+    "wa.intro": "Hi, I came through the {marca} website and I'd like to get a quote.",
+    "wa.introArt": "Hi {nome}! I found you on the {marca} website, filled out the form and I'd like to get a quote.",
+    "wa.nome": "Name", "wa.whatsapp": "Phone", "wa.local": "Body placement", "wa.tamanho": "Approximate size",
+    "wa.estilo": "Style", "wa.artista": "Artist", "wa.orcamento": "Budget", "wa.ideia": "Idea",
+    "foot.ig": "{marca} on Instagram", "foot.rights": "All rights reserved.", "foot.local": "R. dos Ilhéus, 38 - Centro, Florianópolis - SC, Brazil", "foot.priv": "Privacy policy",
+    "lb.label": "Enlarged photo", "lb.close": "Close", "lb.prev": "Previous photo", "lb.next": "Next photo",
+  },
+  es: {
+    "form.pais": "País del teléfono", "form.outroPais": "Otro país", "form.moedaNota": "Valores aproximados, convertidos de reales brasileños (R$).",
+    "err.phoneIntl": "Escribe tu número de celular completo.", "err.phoneXX": "Escribe el número con el código del país. Ej.: +44 7700 900123",
+    "ph.label": "Foto por agregar", "lang.label": "Idioma",
+    "meta.desc": "Estudio de tatuaje y piercing en el centro de Florianópolis. Conoce a los artistas de {marca} y pide tu presupuesto por WhatsApp.",
+    "nav.label": "Secciones", "nav.artistas": "Artistas", "nav.trabalhos": "Trabajos", "nav.estudio": "Estudio", "nav.orcamento": "Presupuesto",
+    "hero.alt": "Estudio {marca}",
+    "hero.h1": "Transformando historias en arte",
+    "hero.sub": "Un equipo de artistas especialistas en realismo, fine line, delicados a color y blackout, en el centro de Florianópolis.",
+    "hero.cta": "Pedir presupuesto", "hero.cta2": "Conocer a los artistas",
+    "styles.h2": "Estilos del estudio", "styles.prev": "Estilo anterior", "styles.next": "Siguiente estilo", "styles.por": "Con", "styles.link": "Presupuestar este estilo",
+    "art.h2": "Nuestros artistas", "art.lead": "Cada artista tiene su especialidad. Elige quién combina con tu idea o deja que te recomendemos.",
+    "art.foto": "Foto de {nome}", "art.ig": "Instagram", "art.ver": "Ver trabajos", "art.orcar": "Cotizar con {nome}", "art.piercing": "Agendar piercing",
+    "art.wa": "¡Hola, {nome}! Llegué a través del sitio de {marca} y quiero pedir mi presupuesto.",
+    "pf.h2": "Trabajos recientes", "pf.cta": "Quiero hacer mi tatuaje", "pf.zoom": "Ampliar:",
+    "pf.filtro": "Filtrar por artista", "pf.todos": "Todos", "pf.vazio": "Pronto, nuevos trabajos de este artista.", "pf.alt": "Tatuaje hecho por {nome}",
+    "rev.rating": "Calificación 5,0 de 5 en Google, con 252 reseñas", "rev.num": "5,0", "rev.count": "252 reseñas",
+    "rev.eyebrow": "Reseñas de Google", "rev.lead": "Lo que cuentan quienes se tatuaron en {marca}.",
+    "rev.list": "Reseñas de clientes", "rev.prev": "Reseña anterior", "rev.next": "Siguiente reseña",
+    "rev.link": "Ver todas las reseñas en Google", "rev.avaliar": "Dejar una reseña en Google", "rev.translated": "Reseñas mostradas en su idioma original (portugués).",
+    "rev.badge": "Reseña de Google", "rev.guia": "Local Guide", "rev.aval1": "reseña", "rev.avalN": "reseñas", "rev.foto1": "foto", "rev.fotoN": "fotos", "rev.nova": "Nueva", "rev.ampliar": "Ampliar foto de la reseña de", "rev.stars": "5 de 5 estrellas",
+    "st.eyebrow": "El estudio", "st.h2": "Un espacio pensado para ti",
+    "st.p1": "Ubicado en el corazón de Florianópolis, {marca} es una referencia en tatuajes en la ciudad.",
+    "st.p2": "Reunimos artistas con experiencia, equipos de alta calidad y un ambiente acogedor, para que cada cliente reciba atención exclusiva desde el primer contacto hasta la cicatrización.",
+    "st.local.t": "Centro de Florianópolis", "st.local.d": "R. dos Ilhéus, 38 - Centro, Florianópolis - SC, 88010-560, Brasil",
+    "st.agenda.t": "Atención con cita previa", "st.agenda.d": "Agenda tu visita por WhatsApp, según la disponibilidad de cada artista.",
+    "st.bio.t": "Bioseguridad", "st.bio.d": "Material descartable, esterilización y un espacio climatizado y organizado.",
+    "st.alt": "Foto del estudio {marca}", "st.fotos": "Fotos del estudio", "st.mapaAbrir": "Abrir en Google Maps", "st.mapa": "Mapa con la ubicación de {marca}",
+    "form.h2": "Pide tu presupuesto", "form.lead": "Complétalo rapidito y sigue la conversación por WhatsApp con todo ya organizado. Los precios varían según el estilo, el tamaño y la complejidad.",
+    "form.nome": "Tu nombre", "form.nome.ph": "¿Cómo te llamamos?", "form.whatsapp": "Teléfono de contacto", "form.whatsapp.dica": "El número para ponernos en contacto contigo.",
+    "form.local": "Zona del cuerpo", "form.tamanho": "Tamaño aproximado", "form.estilo": "Estilo del tatuaje",
+    "form.artista": "Artista de preferencia", "form.semPref": "Sin preferencia",
+    "form.investimento": "¿Cuál es tu presupuesto para este tatuaje?", "form.ideia": "Idea del tatuaje",
+    "form.ideia.ph": "Cuéntanos lo que imaginas: tema, referencias, significado…",
+    "form.submit": "Quiero mi presupuesto", "form.continuar": "Continuar en WhatsApp", "form.sending": "Enviando…",
+    "err.nome": "Escribe tu nombre.", "err.phone": "Escribe el código de área (DDD) y el celular con el 9. Ej.: (48) 99999-9999",
+    "err.local": "Elige la zona del cuerpo.", "err.tamanho": "Elige el tamaño aproximado.", "err.estilo": "Elige el estilo del tatuaje.",
+    "err.investimento": "Elige tu presupuesto para este tatuaje.", "err.ideia": "Cuéntanos tu idea de tatuaje.",
+    "wa.intro": "Hola, llegué por el sitio de {marca} y quiero pedir mi presupuesto.",
+    "wa.introArt": "¡Hola, {nome}! Llegué por el sitio de {marca}, completé el formulario y quiero pedir mi presupuesto.",
+    "wa.nome": "Nombre", "wa.whatsapp": "Teléfono", "wa.local": "Zona del cuerpo", "wa.tamanho": "Tamaño aproximado",
+    "wa.estilo": "Estilo", "wa.artista": "Artista", "wa.orcamento": "Presupuesto", "wa.ideia": "Idea",
+    "foot.ig": "Instagram de {marca}", "foot.rights": "Todos los derechos reservados.", "foot.local": "R. dos Ilhéus, 38 - Centro, Florianópolis - SC, Brasil", "foot.priv": "Política de privacidad",
+    "lb.label": "Foto ampliada", "lb.close": "Cerrar", "lb.prev": "Foto anterior", "lb.next": "Foto siguiente",
+  },
+};
+/* conteúdo das listas em inglês, espanhol e alemão (o português fica no objeto site).
+   estilos: na mesma ordem de site.estilos. opcoes: tradução de cada opção do formulário e das especialidades dos artistas. */
+const I18N_LISTAS = {
+  en: {
+    marquee: ["TATTOO", "REALISM", "FINE LINE", "BLACKOUT", "PIERCING", "FLORIANÓPOLIS"],
+    estilos: [
+      { titulo: "Black and grey hyperrealism", texto: "Black and grey realism tattoos: portraits, animals, lions, clocks and scenes with light and shadow that look like a photo. Ideal for sleeves, forearms and back pieces.", alt: "Black and grey realism sleeve with an angel and a Greek god" },
+      { titulo: "Realistic portraits", texto: "Realistic portrait tattoos: faces of loved ones, family, idols and pets with true-to-life expression, in black and grey. Tributes that immortalize the people you love.", alt: "Black and grey realistic portrait tattoo on the leg" },
+      { titulo: "Color realism", texto: "Color realism tattoos: flowers, portraits, animals and compositions with vivid colors and smooth blends, made to last on the skin.", alt: "Color phoenix tattoo on the leg" },
+      { titulo: "Full color", texto: "Full color tattoos: bold, vibrant colors from start to finish, with strong contrast, original compositions and colorful portraits that stand out on the skin. Ideal for thighs, arms and calves.", alt: "Full color tattoo of a woman's portrait with a helmet on the thigh" },
+      { titulo: "Fine line", texto: "Fine line tattoos: florals, quotes, names, dates and minimalist designs for the wrist, ribs, forearm and shoulder.", alt: "Fine line skull and flowers tattoo on the forearm" },
+      { titulo: "Delicate and colorful", texto: "Delicate color tattoos: small, feminine and full of color, like flowers, butterflies and cute designs with a light touch.", alt: "Colorful globe tattoo with a landscape and flowers" },
+      { titulo: "Blackout | Suminagashi", texto: "Blackout and suminagashi tattoos: large solid black areas, cover-ups of old tattoos and organic textures inspired by Japanese marbling.", alt: "Blackout tattoo covering the forearm" },
+      { titulo: "Piercing", texto: "Piercing in Florianópolis: ear (helix, tragus, conch and lobe), nose, septum and navel, with selected jewelry and safe placement by a professional body piercer.", alt: "Ear with several piercings: helix, tragus and lobe" },
+    ],
+    tempo: { "2 semanas atrás": "2 weeks ago", "4 semanas atrás": "4 weeks ago", "2 meses atrás": "2 months ago", "3 meses atrás": "3 months ago", "4 meses atrás": "4 months ago", "7 meses atrás": "7 months ago", "10 meses atrás": "10 months ago" },
+    opcoes: {
+      "Braço": "Arm", "Antebraço": "Forearm", "Mão": "Hand", "Perna": "Leg", "Costas": "Back", "Peito": "Chest", "Costela": "Ribs", "Barriga": "Stomach", "Pescoço": "Neck", "Orelha": "Ear", "Nariz": "Nose", "Umbigo": "Navel", "Piercing": "Piercing", "Outros": "Other",
+      "Abaixo de 5 cm": "Under 5 cm", "De 5 a 10 cm": "5 to 10 cm", "De 10 a 15 cm": "10 to 15 cm", "De 15 a 20 cm": "15 to 20 cm", "Acima de 20 cm": "Over 20 cm", "Fechamento (braço, perna ou costas)": "Full sleeve, leg or back",
+      "Realismo preto e cinza": "Black and grey realism", "Realismo colorido": "Color realism", "Full color": "Full color", "Fine line": "Fine line", "Old school": "Old school", "Delicadas e coloridas": "Delicate and colorful", "Blackout | Suminagashi": "Blackout | Suminagashi", "Cobertura (cover-up)": "Cover-up",
+      "Hiper-realismo preto e cinza": "Black and grey hyperrealism", "Traços finos": "Fine line", "Body piercer": "Body piercer",
+    },
+  },
+  es: {
+    marquee: ["TATUAJE", "REALISMO", "FINE LINE", "BLACKOUT", "PIERCING", "FLORIANÓPOLIS"],
+    estilos: [
+      { titulo: "Hiperrealismo negro y gris", texto: "Tatuajes realistas en negro y gris: retratos, animales, leones, relojes y escenas con luz y sombra que parecen una foto. Ideal para brazo completo, antebrazo y espalda.", alt: "Brazo completo en realismo negro y gris con un ángel y un dios griego" },
+      { titulo: "Retratos realistas", texto: "Tatuajes de retrato realista: rostros de seres queridos, familiares, ídolos y mascotas con fidelidad de expresión, en negro y gris. Homenajes que eternizan a quien amas.", alt: "Tatuaje de retrato realista en negro y gris en la pierna" },
+      { titulo: "Realismo a color", texto: "Tatuajes realistas a color: flores, retratos, animales y composiciones con colores vivos y transiciones suaves, hechos para durar en la piel.", alt: "Tatuaje de fénix a color en la pierna" },
+      { titulo: "Full color", texto: "Tatuajes full color: colores intensos y vibrantes de principio a fin, con contraste fuerte, composiciones de autor y retratos coloridos que resaltan en la piel. Ideal para muslo, brazo y pantorrilla.", alt: "Tatuaje full color de retrato femenino con casco en el muslo" },
+      { titulo: "Trazos finos", texto: "Tatuajes fine line de trazo fino: florales, frases, nombres, fechas y diseños minimalistas para muñeca, costillas, antebrazo y hombro.", alt: "Tatuaje fine line de calavera con flores en el antebrazo" },
+      { titulo: "Delicados y coloridos", texto: "Tatuajes delicados y coloridos: pequeños, femeninos y llenos de color, como flores, mariposas y diseños tiernos de trazo suave.", alt: "Tatuaje colorido de globo con paisaje y flores" },
+      { titulo: "Blackout | Suminagashi", texto: "Tatuajes blackout y suminagashi: grandes áreas en negro, cobertura de tatuajes antiguos (cover-up) y texturas orgánicas inspiradas en la pintura japonesa.", alt: "Tatuaje blackout cubriendo el antebrazo" },
+      { titulo: "Piercing", texto: "Piercing en Florianópolis: oreja (hélix, tragus, conch y lóbulo), nariz, septum y ombligo, con joyas seleccionadas y aplicación segura por un body piercer profesional.", alt: "Oreja con varios piercings: hélix, tragus y lóbulo" },
+    ],
+    tempo: { "2 semanas atrás": "hace 2 semanas", "4 semanas atrás": "hace 4 semanas", "2 meses atrás": "hace 2 meses", "3 meses atrás": "hace 3 meses", "4 meses atrás": "hace 4 meses", "7 meses atrás": "hace 7 meses", "10 meses atrás": "hace 10 meses" },
+    opcoes: {
+      "Braço": "Brazo", "Antebraço": "Antebrazo", "Mão": "Mano", "Perna": "Pierna", "Costas": "Espalda", "Peito": "Pecho", "Costela": "Costillas", "Barriga": "Abdomen", "Pescoço": "Cuello", "Orelha": "Oreja", "Nariz": "Nariz", "Umbigo": "Ombligo", "Piercing": "Piercing", "Outros": "Otros",
+      "Abaixo de 5 cm": "Menos de 5 cm", "De 5 a 10 cm": "De 5 a 10 cm", "De 10 a 15 cm": "De 10 a 15 cm", "De 15 a 20 cm": "De 15 a 20 cm", "Acima de 20 cm": "Más de 20 cm", "Fechamento (braço, perna ou costas)": "Brazo, pierna o espalda completos",
+      "Realismo preto e cinza": "Realismo negro y gris", "Realismo colorido": "Realismo a color", "Full color": "Full color", "Fine line": "Fine line", "Old school": "Old school", "Delicadas e coloridas": "Delicados y coloridos", "Blackout | Suminagashi": "Blackout | Suminagashi", "Cobertura (cover-up)": "Cover-up",
+      "Hiper-realismo preto e cinza": "Hiperrealismo negro y gris", "Traços finos": "Trazos finos", "Body piercer": "Body piercer",
+    },
+  },
+};
+/* idioma: ?lang= no endereço > escolha salva > português (padrão) */
+const LANGS = ["pt", "en", "es"];
+let LANG = (function () {
+  try { const q = new URLSearchParams(location.search).get("lang"); if (LANGS.includes(q)) return q; } catch (e) {}
+  try { const s = localStorage.getItem("lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+  return "pt";
+})();
+/* t("chave", { nome: "Julia" }) troca {nome}; {marca} é trocado sempre */
+const t = (k, vars) => String(I18N[LANG] && I18N[LANG][k] != null ? I18N[LANG][k] : I18N.pt[k] != null ? I18N.pt[k] : k)
+  .replace(/\{(\w+)\}/g, (m, v) => (vars && vars[v] != null ? vars[v] : v === "marca" ? site.marca : m));
+const artistaPorId = (id) => site.artistas.find((a) => a.id === id);
+const tatuadores = () => site.artistas.filter((a) => a.tatua !== false);
+const L = (lista) => (LANG !== "pt" && I18N_LISTAS[LANG] ? I18N_LISTAS[LANG][lista] : null);
+const opcao = (v) => { const m = L("opcoes"); return (m && m[v]) || v; };
+const aoTrocarIdioma = [];
+
+/* ===== PAÍSES DO TELEFONE E MOEDAS DO ORÇAMENTO =====
+   mascara: 0 = dígito. min/max: quantidade de dígitos aceita (sem o código do país).
+   moeda: símbolo de moeda usado nas faixas de orçamento para esse país (os valores não mudam).
+   Os demais países da América Latina usam o dólar (US$). */
+const PAISES = [
+  { iso: "BR", nome: "Brasil", ddi: "55", mascara: "(00) 00000-0000", moeda: "BRL", emoji: "🇧🇷" },
+  { iso: "DE", nome: "Alemanha", ddi: "49", mascara: "0000 0000000", moeda: "EUR", emoji: "🇩🇪", min: 10 },
+  { iso: "US", nome: "Estados Unidos", ddi: "1", mascara: "(000) 000-0000", moeda: "USD", emoji: "🇺🇸" },
+  { iso: "ES", nome: "Espanha", ddi: "34", mascara: "000 00 00 00", moeda: "EUR", emoji: "🇪🇸" },
+  { iso: "PT", nome: "Portugal", ddi: "351", mascara: "000 000 000", moeda: "EUR", emoji: "🇵🇹" },
+  { iso: "AR", nome: "Argentina", ddi: "54", mascara: "00 0000-0000", moeda: "USD", emoji: "🇦🇷", movel: "9" },
+  { iso: "CL", nome: "Chile", ddi: "56", mascara: "0 0000 0000", moeda: "USD", emoji: "🇨🇱" },
+  { iso: "CO", nome: "Colômbia", ddi: "57", mascara: "000 000 0000", moeda: "USD", emoji: "🇨🇴" },
+  { iso: "MX", nome: "México", ddi: "52", mascara: "00 0000 0000", moeda: "USD", emoji: "🇲🇽" },
+  { iso: "PY", nome: "Paraguai", ddi: "595", mascara: "000 000 000", moeda: "USD", emoji: "🇵🇾" },
+  { iso: "PE", nome: "Peru", ddi: "51", mascara: "000 000 000", moeda: "USD", emoji: "🇵🇪" },
+  { iso: "UY", nome: "Uruguai", ddi: "598", mascara: "00 000 000", moeda: "USD", emoji: "🇺🇾" },
+  { iso: "CA", nome: "Canadá", ddi: "1", mascara: "(000) 000-0000", moeda: "CAD", emoji: "🇨🇦" },
+  { iso: "GB", nome: "Reino Unido", ddi: "44", mascara: "0000 000000", moeda: "GBP", emoji: "🇬🇧" },
+  { iso: "IE", nome: "Irlanda", ddi: "353", mascara: "00 000 0000", moeda: "EUR", emoji: "🇮🇪" },
+  { iso: "FR", nome: "França", ddi: "33", mascara: "0 00 00 00 00", moeda: "EUR", emoji: "🇫🇷" },
+  { iso: "IT", nome: "Itália", ddi: "39", mascara: "000 000 0000", moeda: "EUR", emoji: "🇮🇹", min: 9, manterZero: true },
+  { iso: "NL", nome: "Países Baixos", ddi: "31", mascara: "0 00000000", moeda: "EUR", emoji: "🇳🇱" },
+  { iso: "CH", nome: "Suíça", ddi: "41", mascara: "00 000 00 00", moeda: "CHF", emoji: "🇨🇭" },
+  { iso: "AU", nome: "Austrália", ddi: "61", mascara: "000 000 000", moeda: "AUD", emoji: "🇦🇺" },
+  { iso: "XX", nome: "Outro país", ddi: "", mascara: "", moeda: "USD", emoji: "🌐", min: 8, max: 15 },
+];
+/* limites das faixas de orçamento (os mesmos de site.investimentos, na mesma ordem).
+   Os números não são convertidos: só o símbolo da moeda muda conforme o país. */
+const FAIXAS = [[null, 500], [500, 1000], [1000, 2000], [2000, 4000], [4000, null]];
+/* bandeiras desenhadas no próprio site (não dependem de serviço externo) */
+const BANDEIRAS = {
+ "BR": "<rect width=\"30\" height=\"20\" fill=\"#009c3b\"/><path d=\"M15 2.2 27.6 10 15 17.8 2.4 10Z\" fill=\"#ffdf00\"/><circle cx=\"15\" cy=\"10\" r=\"4.4\" fill=\"#002776\"/><path d=\"M10.8 9.2c2.9-.7 6-.2 8.4 1.3\" stroke=\"#fff\" stroke-width=\".8\" fill=\"none\"/>",
+ "US": "<rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"0.00\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"3.08\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"6.15\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"9.23\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"12.31\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"15.38\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"18.46\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect width=\"12\" height=\"10.77\" fill=\"#3c3b6e\"/><circle cx=\"1.8\" cy=\"2\" r=\".55\" fill=\"#fff\"/><circle cx=\"4.6\" cy=\"2\" r=\".55\" fill=\"#fff\"/><circle cx=\"7.4\" cy=\"2\" r=\".55\" fill=\"#fff\"/><circle cx=\"10.2\" cy=\"2\" r=\".55\" fill=\"#fff\"/><circle cx=\"1.8\" cy=\"4.4\" r=\".55\" fill=\"#fff\"/><circle cx=\"4.6\" cy=\"4.4\" r=\".55\" fill=\"#fff\"/><circle cx=\"7.4\" cy=\"4.4\" r=\".55\" fill=\"#fff\"/><circle cx=\"10.2\" cy=\"4.4\" r=\".55\" fill=\"#fff\"/><circle cx=\"1.8\" cy=\"6.8\" r=\".55\" fill=\"#fff\"/><circle cx=\"4.6\" cy=\"6.8\" r=\".55\" fill=\"#fff\"/><circle cx=\"7.4\" cy=\"6.8\" r=\".55\" fill=\"#fff\"/><circle cx=\"10.2\" cy=\"6.8\" r=\".55\" fill=\"#fff\"/><circle cx=\"1.8\" cy=\"9.2\" r=\".55\" fill=\"#fff\"/><circle cx=\"4.6\" cy=\"9.2\" r=\".55\" fill=\"#fff\"/><circle cx=\"7.4\" cy=\"9.2\" r=\".55\" fill=\"#fff\"/><circle cx=\"10.2\" cy=\"9.2\" r=\".55\" fill=\"#fff\"/>",
+ "PT": "<rect width=\"30\" height=\"20\" fill=\"#da291c\"/><rect width=\"12\" height=\"20\" fill=\"#046a38\"/><circle cx=\"12\" cy=\"10\" r=\"3.6\" fill=\"#ffe900\"/><circle cx=\"12\" cy=\"10\" r=\"2.1\" fill=\"#da291c\"/><circle cx=\"12\" cy=\"10\" r=\"1.3\" fill=\"#fff\"/>",
+ "ES": "<rect width=\"30\" height=\"20\" fill=\"#aa151b\"/><rect y=\"5\" width=\"30\" height=\"10\" fill=\"#f1bf00\"/>",
+ "AR": "<rect width=\"30\" height=\"6.67\" fill=\"#74acdf\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#fff\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#74acdf\"/><circle cx=\"15\" cy=\"10\" r=\"1.9\" fill=\"#f6b40e\"/>",
+ "CL": "<rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"10\" width=\"30\" height=\"10\" fill=\"#d52b1e\"/><rect width=\"10\" height=\"10\" fill=\"#0039a6\"/><polygon points=\"5.00,2.50 5.66,4.39 7.66,4.43 6.07,5.65 6.65,7.57 5.00,6.42 3.35,7.57 3.93,5.65 2.34,4.43 4.34,4.39\" fill=\"#fff\"/>",
+ "CO": "<rect width=\"30\" height=\"20\" fill=\"#ce1126\"/><rect width=\"30\" height=\"15\" fill=\"#003893\"/><rect width=\"30\" height=\"10\" fill=\"#fcd116\"/>",
+ "MX": "<rect width=\"10\" height=\"20\" fill=\"#006847\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ce1126\"/><circle cx=\"15\" cy=\"10\" r=\"2.3\" fill=\"#8c5a2b\"/>",
+ "PY": "<rect width=\"30\" height=\"6.67\" fill=\"#d52b1e\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#fff\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#0038a8\"/><circle cx=\"15\" cy=\"10\" r=\"2\" fill=\"none\" stroke=\"#0038a8\" stroke-width=\".7\"/>",
+ "PE": "<rect width=\"10\" height=\"20\" fill=\"#d91023\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#d91023\"/>",
+ "UY": "<rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"2.22\" width=\"30\" height=\"2.22\" fill=\"#0038a8\"/><rect y=\"6.67\" width=\"30\" height=\"2.22\" fill=\"#0038a8\"/><rect y=\"11.11\" width=\"30\" height=\"2.22\" fill=\"#0038a8\"/><rect y=\"15.56\" width=\"30\" height=\"2.22\" fill=\"#0038a8\"/><rect width=\"11\" height=\"11.11\" fill=\"#fff\"/><circle cx=\"5.5\" cy=\"5.5\" r=\"2.7\" fill=\"#fcd116\"/>",
+ "CA": "<rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect width=\"7.5\" height=\"20\" fill=\"#d52b1e\"/><rect x=\"22.5\" width=\"7.5\" height=\"20\" fill=\"#d52b1e\"/><polygon points=\"15,4 16.2,6.6 18,6 17.4,8.8 19.6,8.2 18.8,10.4 20.2,11 16.4,13.4 16.6,15.2 15.4,14.6 15.4,16.6 14.6,16.6 14.6,14.6 13.4,15.2 13.6,13.4 9.8,11 11.2,10.4 10.4,8.2 12.6,8.8 12,6 13.8,6.6\" fill=\"#d52b1e\"/>",
+ "GB": "<rect width=\"30\" height=\"20\" fill=\"#012169\"/><path d=\"M0 0 30 20M30 0 0 20\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0 0 30 20M30 0 0 20\" stroke=\"#c8102e\" stroke-width=\"1.4\"/><path d=\"M15 0v20M0 10h30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M15 0v20M0 10h30\" stroke=\"#c8102e\" stroke-width=\"3.4\"/>",
+ "IE": "<rect width=\"10\" height=\"20\" fill=\"#169b62\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ff883e\"/>",
+ "FR": "<rect width=\"10\" height=\"20\" fill=\"#0055a4\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ef4135\"/>",
+ "DE": "<rect width=\"30\" height=\"6.67\" fill=\"#000\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#dd0000\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#ffce00\"/>",
+ "IT": "<rect width=\"10\" height=\"20\" fill=\"#009246\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ce2b37\"/>",
+ "NL": "<rect width=\"30\" height=\"6.67\" fill=\"#ae1c28\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#fff\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#21468b\"/>",
+ "CH": "<rect width=\"30\" height=\"20\" fill=\"#da291c\"/><path d=\"M13.2 4h3.6v4.2H21v3.6h-4.2V16h-3.6v-4.2H9V8.2h4.2z\" fill=\"#fff\"/>",
+ "AU": "<rect width=\"30\" height=\"20\" fill=\"#012169\"/><g transform=\"scale(.5)\"><rect width=\"30\" height=\"20\" fill=\"#012169\"/><path d=\"M0 0 30 20M30 0 0 20\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0 0 30 20M30 0 0 20\" stroke=\"#c8102e\" stroke-width=\"1.4\"/><path d=\"M15 0v20M0 10h30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M15 0v20M0 10h30\" stroke=\"#c8102e\" stroke-width=\"3.4\"/></g><polygon points=\"7.50,13.10 7.95,14.39 9.31,14.41 8.22,15.23 8.62,16.54 7.50,15.76 6.38,16.54 6.78,15.23 5.69,14.41 7.05,14.39\" fill=\"#fff\"/><polygon points=\"22.50,2.90 22.76,3.64 23.55,3.66 22.92,4.14 23.15,4.89 22.50,4.44 21.85,4.89 22.08,4.14 21.45,3.66 22.24,3.64\" fill=\"#fff\"/><polygon points=\"26.00,7.70 26.26,8.44 27.05,8.46 26.42,8.94 26.65,9.69 26.00,9.24 25.35,9.69 25.58,8.94 24.95,8.46 25.74,8.44\" fill=\"#fff\"/><polygon points=\"22.50,15.30 22.78,16.11 23.64,16.13 22.96,16.65 23.21,17.47 22.50,16.98 21.79,17.47 22.04,16.65 21.36,16.13 22.22,16.11\" fill=\"#fff\"/><polygon points=\"19.60,9.10 19.86,9.84 20.65,9.86 20.02,10.34 20.25,11.09 19.60,10.64 18.95,11.09 19.18,10.34 18.55,9.86 19.34,9.84\" fill=\"#fff\"/><polygon points=\"24.00,11.00 24.14,11.41 24.57,11.41 24.23,11.67 24.35,12.09 24.00,11.84 23.65,12.09 23.77,11.67 23.43,11.41 23.86,11.41\" fill=\"#fff\"/>"
+};
+
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* Desenhos em traço fino para os espaços reservados (até as fotos voltarem) */
+const motifs = {
+  floral: '<g><path d="M100 205 C 98 170 104 140 100 110"/><path d="M100 168 C 80 160 70 146 72 132 C 88 136 98 150 100 168"/><path d="M101 150 C 120 142 130 128 128 114 C 112 118 102 132 101 150"/>' +
+    [0,60,120,180,240,300].map(a => `<ellipse cx="100" cy="88" rx="9" ry="20" transform="rotate(${a} 100 108)"/>`).join("") + '<circle cx="100" cy="108" r="5"/></g>',
+  ramo: '<g><path d="M70 210 C 95 170 110 120 135 60"/>' +
+    [0,1,2,3,4,5].map(i => { const y = 190 - i * 24, x = 79 + i * 9.6; return `<path d="M${x} ${y} c -22 -4 -30 -16 -30 -26 c 16 2 28 12 30 26"/><path d="M${x+3} ${y-8} c 20 -8 26 -22 24 -32 c -14 4 -24 16 -24 32"/>`; }).join("") + '</g>',
+  pata: '<g><ellipse cx="100" cy="140" rx="26" ry="22"/><ellipse cx="68" cy="104" rx="10" ry="14" transform="rotate(-20 68 104)"/><ellipse cx="90" cy="88" rx="10" ry="15"/><ellipse cx="112" cy="88" rx="10" ry="15"/><ellipse cx="132" cy="104" rx="10" ry="14" transform="rotate(20 132 104)"/><path d="M60 180 C 80 196 120 196 140 180"/></g>',
+  bussola: '<g><circle cx="100" cy="125" r="52"/><circle cx="100" cy="125" r="44" stroke-dasharray="2 5"/><path d="M100 65 L110 125 L100 185 L90 125 Z"/><path d="M40 125 L100 117 L160 125 L100 133 Z"/><circle cx="100" cy="125" r="4"/></g>',
+  sol: '<g><circle cx="100" cy="120" r="22"/>' + Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, r1 = 32, r2 = i % 2 ? 52 : 66; return `<line x1="${(100 + r1 * Math.cos(a)).toFixed(1)}" y1="${(120 + r1 * Math.sin(a)).toFixed(1)}" x2="${(100 + r2 * Math.cos(a)).toFixed(1)}" y2="${(120 + r2 * Math.sin(a)).toFixed(1)}"/>`; }).join("") + '</g>',
+  linhas: '<g><path d="M60 60 C 140 90 50 130 120 160 S 90 200 130 215"/><path d="M80 50 C 160 85 70 125 140 155"/><path d="M50 90 C 110 110 60 150 100 190"/></g>',
+  lua: '<g><path d="M120 70 A 55 55 0 1 0 120 180 A 42 42 0 1 1 120 70 Z"/><circle cx="140" cy="90" r="2"/><circle cx="150" cy="130" r="1.5"/><circle cx="132" cy="160" r="1.5"/><path d="M146 108 l4 -8 l4 8 l-4 8 z"/></g>',
+  geo: '<g><circle cx="100" cy="125" r="50"/><polygon points="100,75 143,150 57,150"/><polygon points="100,175 57,100 143,100"/><circle cx="100" cy="125" r="18"/><line x1="100" y1="55" x2="100" y2="195"/></g>',
+  letra: '<g><path d="M55 140 C 60 110 75 105 78 120 C 80 135 70 150 82 140 C 95 128 98 112 105 124 C 110 134 112 146 122 132 C 130 120 136 118 140 128 C 143 136 148 140 152 132"/><path d="M60 160 L140 160" stroke-dasharray="1 6"/></g>',
+};
+function placeholder(motivo, label) {
+  return `<span class="ph" role="img" aria-label="${esc(label)}">
+    <svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${motifs[motivo] || motifs.ramo}</svg>
+    <span class="ph-label">${esc(t("ph.label"))}</span></span>`;
+}
+/* fotos em assets/ têm uma versão menor (-480) para telas pequenas */
+function srcset(src, sizes) {
+  if (!sizes || !/^assets\/(portfolio|estilo)-[\w-]+\.webp$/.test(src)) return "";
+  return ` srcset="${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} 900w" sizes="${sizes}"`;
+}
+function media(src, alt, motivo, lazy = true, sizes = "") {
+  return src ? `<span class="ph"><img src="${esc(src)}"${srcset(src, sizes)} alt="${esc(alt)}" ${lazy ? 'loading="lazy"' : ""} decoding="async" draggable="false"></span>` : placeholder(motivo, alt);
+}
+
+
+/* Estilos: carrossel contínuo, pausa no hover, arrasto e setas */
+(function () {
+  const track = $("styles-track"), viewport = $("styles-viewport");
+  const por = (e) => (e.artistas || []).map((id) => (artistaPorId(id) || {}).nome).filter(Boolean).join(" · ");
+  const porTxt = (e) => (por(e) ? `${t("styles.por")} ${por(e)}` : "");
+  const card = (e, i) => { const x = (L("estilos") || [])[i] || {}; return `<article class="style-card">${media(e.imagem, x.alt || e.alt || e.titulo, e.motivo, true, "(min-width: 640px) 19rem, 15rem")}<h3>${esc(x.titulo || e.titulo)}</h3><p>${esc(x.texto || e.texto)}</p></article>`; };
+  track.innerHTML = [0, 1, 2, 3].map((c) => `<div class="styles-copy"${c ? ' aria-hidden="true"' : ""}>${site.estilos.map(card).join("")}</div>`).join("");
+  track.querySelectorAll('.styles-copy[aria-hidden] a').forEach((a) => a.tabIndex = -1);
+  const copy = track.firstElementChild;
+  aoTrocarIdioma.push(() => {
+    const tr = L("estilos") || [];
+    track.querySelectorAll(".style-card").forEach((el, k) => {
+      const i = k % site.estilos.length, e = site.estilos[i], x = tr[i] || {};
+      el.querySelector("h3").textContent = x.titulo || e.titulo;
+      el.querySelector("p").textContent = x.texto || e.texto;
+      const im = el.querySelector("img"); if (im) im.alt = x.alt || e.alt;
+    });
+  });
+  const st = { paused: false, pos: 0, target: null, drag: null, moved: 0 };
+  /* largura medida só quando muda e animação parada fora da tela: evita reflow a cada quadro */
+  let copyW = copy.offsetWidth, visivel = true;
+  if (window.ResizeObserver) new ResizeObserver(() => { copyW = copy.offsetWidth; }).observe(copy);
+  else window.addEventListener("resize", () => { copyW = copy.offsetWidth; });
+  if (window.IntersectionObserver) new IntersectionObserver((en) => { visivel = en[0].isIntersecting; }, { rootMargin: "100px" }).observe(viewport);
+  let last = performance.now();
+  function tick(ts) {
+    const dt = Math.min((ts - last) / 1000, 0.1); last = ts;
+    const w = copyW;
+    if (w > 0 && visivel) {
+      if (st.drag) {} else if (st.target !== null) {
+        const d = st.target - st.pos;
+        if (Math.abs(d) < 0.5) { st.pos = st.target; st.target = null; } else st.pos += d * Math.min(1, dt * 9);
+      } else if (!st.paused && !reduced) st.pos += (w / 14) * dt;
+      if (st.pos >= w) { st.pos -= w; if (st.target !== null) st.target -= w; if (st.drag) st.drag.pos -= w; }
+      else if (st.pos < 0) { st.pos += w; if (st.target !== null) st.target += w; if (st.drag) st.drag.pos += w; }
+      track.style.transform = `translate3d(${-st.pos}px,0,0)`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  const step = (dir) => { const c = copy.querySelector("article"); st.target = (st.target ?? st.pos) + dir * (c ? c.offsetWidth : 280); };
+  $("styles-prev").onclick = () => step(-1);
+  $("styles-next").onclick = () => step(1);
+  const box = $("styles");
+  box.addEventListener("mouseenter", () => st.paused = true);
+  box.addEventListener("mouseleave", () => { st.paused = false; st.drag = null; viewport.classList.remove("dragging"); });
+  box.addEventListener("focusin", () => st.paused = true);
+  box.addEventListener("focusout", () => st.paused = false);
+  viewport.addEventListener("pointerdown", (e) => { st.drag = { x: e.clientX, pos: st.pos }; st.target = null; st.moved = 0; viewport.classList.add("dragging"); });
+  viewport.addEventListener("pointermove", (e) => { if (st.drag) { st.moved = Math.abs(e.clientX - st.drag.x); st.pos = st.drag.pos - (e.clientX - st.drag.x); } });
+  const end = () => { st.drag = null; viewport.classList.remove("dragging"); };
+  viewport.addEventListener("pointerup", end);
+  viewport.addEventListener("pointercancel", end);
+  viewport.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-estilo]");
+    if (!a) return;
+    if (st.moved > 6) { e.preventDefault(); return; }
+    escolherNoFormulario(a.dataset.estilo, a.dataset.artista);
+  });
+})();
+
+/* preenche estilo e artista no formulário (usado pelos cards de estilo e de artista) */
+function escolherNoFormulario(estilo, artista) {
+  const se = $("estilo"), sa = $("artista");
+  if (estilo && se && [...se.options].some((o) => o.value === estilo)) se.value = estilo;
+  if (artista && sa && [...sa.options].some((o) => o.value === artista)) sa.value = artista;
+}
+const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
+
+/* Artistas: bloco com foto, nome, especialidade, Instagram, WhatsApp e carrossel de trabalhos */
+(function () {
+  const grid = $("artists-grid");
+  function render() {
+    grid.innerHTML = site.artistas.map((a) => {
+      const nome1 = a.nome.split(" ")[0];
+      const wa = waLink(a.whatsapp, t("art.wa", { nome: nome1 }));
+      const trab = (a.trabalhos || []).concat(["", "", "", ""]).slice(0, Math.max(4, (a.trabalhos || []).length));
+      const works = trab.map((src, i) => `<div class="work">${media(src, t("pf.alt", { nome: a.nome }) + " " + (i + 1), ["sol", "floral", "ramo", "linhas", "geo", "lua"][i % 6], true)}</div>`).join("");
+      return `<article class="artist" aria-label="${esc(a.nome)}">
+        <div class="artist-left">
+          <div class="artist-info">${media(a.foto, t("art.foto", { nome: a.nome }), a.motivo, true)}<h3>${esc(a.nome)}</h3><p class="esp">${esc(opcao(a.especialidade))}</p></div>
+          <div class="artist-acts">
+            <a class="ig-btn" href="${esc(a.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram ${esc(a.nome)}"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+            <a class="btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer"><span class="wa-dot" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>${esc(a.tatua === false ? t("art.piercing") : t("art.orcar", { nome: nome1 }))}</a>
+          </div>
+        </div>
+        <div class="works-wrap">
+          <button type="button" class="works-nav prev" aria-label="${esc(t("lb.prev"))}"><svg><use href="#i-left"/></svg></button>
+          <div class="works">${works}</div>
+          <button type="button" class="works-nav next" aria-label="${esc(t("lb.next"))}"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  render();
+  aoTrocarIdioma.push(render);
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest(".works-nav"); if (!b) return;
+    const w = b.parentElement.querySelector(".works"), item = w.querySelector(".work");
+    const passo = item ? item.offsetWidth + 10 : w.clientWidth;
+    const fim = w.scrollLeft + w.clientWidth >= w.scrollWidth - 4, ini = w.scrollLeft <= 4;
+    const dir = b.classList.contains("next") ? 1 : -1;
+    if (dir === 1 && fim) w.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" });
+    else if (dir === -1 && ini) w.scrollTo({ left: w.scrollWidth, behavior: reduced ? "auto" : "smooth" });
+    else w.scrollBy({ left: dir * passo, behavior: reduced ? "auto" : "smooth" });
+  });
+  /* rolagem automática: avança uma foto a cada 3 s; pausa com o mouse em cima ou ao tocar; só roda quando o bloco está na tela */
+  const parado = new WeakSet(), visivel = new WeakSet();
+  function avancar(w) {
+    const item = w.querySelector(".work"); if (!item) return;
+    const passo = item.offsetWidth + 10;
+    if (w.scrollLeft + w.clientWidth >= w.scrollWidth - 4) w.scrollTo({ left: 0, behavior: "smooth" });
+    else w.scrollBy({ left: passo, behavior: "smooth" });
+  }
+  function ligar() {
+    grid.querySelectorAll(".artist").forEach((art) => {
+      if (art.dataset.auto) return; art.dataset.auto = "1";
+      ["mouseenter", "touchstart", "focusin"].forEach((ev) => art.addEventListener(ev, () => parado.add(art), { passive: true }));
+      ["mouseleave", "focusout"].forEach((ev) => art.addEventListener(ev, () => parado.delete(art)));
+      art.addEventListener("touchend", () => setTimeout(() => parado.delete(art), 4000), { passive: true });
+      if (window.IntersectionObserver) obs.observe(art); else visivel.add(art);
+    });
+  }
+  const obs = window.IntersectionObserver ? new IntersectionObserver((en) => en.forEach((e) => e.isIntersecting ? visivel.add(e.target) : visivel.delete(e.target)), { threshold: .3 }) : null;
+  ligar(); aoTrocarIdioma.push(ligar);
+  setInterval(() => {
+    if (document.hidden) return;
+    grid.querySelectorAll(".artist").forEach((art, i) => {
+      if (!visivel.has(art) || parado.has(art)) return;
+      setTimeout(() => avancar(art.querySelector(".works")), i * 120);
+    });
+  }, 3000);
+})();
+
+/* O estúdio: fotos do espaço + mapa (o mapa só carrega quando chega perto da tela) */
+(function () {
+  const gal = $("studio-gal"), mapa = $("mapa");
+  function render() {
+    gal.innerHTML = site.estudioFotos.map((f, i) => media(f.src, f.alt || t("st.alt"), f.motivo, true)).map((h) => `<div>${h}</div>`).join("");
+    const fr = mapa.querySelector("iframe"); if (fr) fr.title = t("st.mapa");
+  }
+  render();
+  aoTrocarIdioma.push(render);
+  /* carrossel: setas, bolinhas, arrastar, teclado e troca automática a cada 4 s */
+  const dots = $("st-dots"), n = site.estudioFotos.length;
+  dots.innerHTML = site.estudioFotos.map((f, i) => `<button type="button" class="dot" data-i="${i}" aria-label="${i + 1} / ${n}"></button>`).join("");
+  const atual = () => Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth));
+  const ir = (i) => gal.scrollTo({ left: ((i + n) % n) * gal.clientWidth, behavior: reduced ? "auto" : "smooth" });
+  const marcar = () => { const k = atual(); dots.querySelectorAll(".dot").forEach((d, i) => d.setAttribute("aria-current", String(i === k))); };
+  let tmr; gal.addEventListener("scroll", () => { clearTimeout(tmr); tmr = setTimeout(marcar, 60); });
+  marcar();
+  $("st-prev").onclick = () => ir(atual() - 1);
+  $("st-next").onclick = () => ir(atual() + 1);
+  dots.addEventListener("click", (e) => { const d = e.target.closest(".dot"); if (d) ir(+d.dataset.i); });
+  gal.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); ir(atual() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); ir(atual() - 1); } });
+  let parado = false; const car = $("studio-car");
+  ["mouseenter", "focusin", "pointerdown"].forEach((ev) => car.addEventListener(ev, () => parado = true));
+  ["mouseleave", "focusout"].forEach((ev) => car.addEventListener(ev, () => parado = false));
+  if (!reduced && n > 1) setInterval(() => { if (!parado && !document.hidden) ir(atual() + 1); }, 4000);
+  if (!site.mapa) { mapa.hidden = true; return; }
+  /* No navegador/hospedagem: mapa do Google interativo. Na prévia do Claude (que bloqueia mapas de outros sites): cartão "Abrir no Google Maps". */
+  const naPreviaClaude = /claude|anthropic/i.test(location.hostname) || location.protocol === "blob:";
+  const cartao = () => `<a class="mapa-link" href="${esc(site.mapaLink)}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Luzart Tattoo</b><em>${esc(t("st.local.d"))}</em><span>${esc(t("st.mapaAbrir"))}</span></a>`;
+  const carregar = () => {
+    if (naPreviaClaude) { mapa.innerHTML = cartao(); return; }
+    if (mapa.querySelector("iframe")) { mapa.querySelector("iframe").title = t("st.mapa"); const b = mapa.querySelector(".mapa-abrir span"); if (b) b.textContent = t("st.mapaAbrir"); return; }
+    mapa.classList.add("com-mapa");
+    mapa.innerHTML = `<iframe src="${esc(site.mapa)}" title="${esc(t("st.mapa"))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="mapa-abrir" href="${esc(site.mapaLink)}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(t("st.mapaAbrir"))}</span></a>`;
+  };
+  aoTrocarIdioma.push(carregar);
+  if (window.IntersectionObserver) { const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { carregar(); io.disconnect(); } }, { rootMargin: "400px" }); io.observe(mapa); }
+  else carregar();
+})();
+
+
+/* Avaliações: carrossel com avanço automático a cada 4 s */
+(function () {
+  const box = $("reviews"), wrap = $("reviews-box");
+  if (!site.avaliacoes.length) { wrap.hidden = true; return; }
+  const g = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const stars = Array.from({ length: 5 }, () => '<svg aria-hidden="true"><use href="#i-star"/></svg>').join("");
+  function renderAvaliacoes() {
+    const tempos = L("tempo") || {};
+    box.innerHTML = site.avaliacoes.map((a, i) => {
+      const avatar = a.foto
+        ? `<img class="avatar avatar-img" src="${esc(a.foto)}" alt="" width="44" height="44" loading="lazy" decoding="async">`
+        : `<div class="avatar avatar-letra" aria-hidden="true" style="background:${esc(a.cor || "#777")}">${esc(a.nome.trim()[0].toUpperCase())}</div>`;
+      const meta = [a.guia ? t("rev.guia") : "", a.total ? `${a.total} ${t(a.total === 1 ? "rev.aval1" : "rev.avalN")}` : "", a.fotos ? `${a.fotos} ${t(a.fotos === 1 ? "rev.foto1" : "rev.fotoN")}` : ""].filter(Boolean).join(" · ");
+      const fotos = (a.trabalhos || []).map((src, k) => `<button type="button" class="rev-foto" data-src="${esc(src)}" aria-label="${esc(t("rev.ampliar") + " " + a.nome)}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join("");
+      return `<article class="review${fotos ? " com-foto" : ""}"><div class="review-head">${avatar}<div style="min-width:0"><h3>${esc(a.nome)}</h3><span class="rev-meta">${esc(meta)}</span></div><span class="g-badge" role="img" aria-label="${esc(t("rev.badge"))}">${g}</span></div>
+        <div class="rev-linha"><span class="stars" role="img" aria-label="${esc(t("rev.stars"))}">${stars}</span><time>${esc(tempos[a.tempo] || a.tempo)}</time>${a.nova ? `<span class="rev-nova">${esc(t("rev.nova"))}</span>` : ""}</div>
+        <p>${esc(a.texto).replace(/\n/g, "<br>")}</p>${fotos ? `<div class="rev-fotos">${fotos}</div>` : ""}</article>`;
+    }).join("");
+  }
+  /* foto da avaliação em tamanho grande */
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest(".rev-foto"); if (!b) return;
+    const ov = document.createElement("div"); ov.className = "rev-zoom"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+    ov.innerHTML = `<img src="${esc(b.dataset.src)}" alt=""><button type="button" class="lb-x" aria-label="${esc(t("lb.close"))}"><svg><use href="#i-x"/></svg></button>`;
+    const fechar = () => { ov.remove(); document.removeEventListener("keydown", tecla); b.focus(); };
+    const tecla = (ev) => { if (ev.key === "Escape") fechar(); };
+    ov.addEventListener("click", fechar); document.addEventListener("keydown", tecla);
+    document.body.appendChild(ov); ov.querySelector(".lb-x").focus();
+  });
+  renderAvaliacoes();
+  aoTrocarIdioma.push(renderAvaliacoes);
+  let paused = false;
+  function scroll(dir) {
+    const c = box.querySelector("article"), w = (c ? c.offsetWidth : box.clientWidth) + 16;
+    const atEnd = box.scrollLeft + box.clientWidth >= box.scrollWidth - 8, atStart = box.scrollLeft <= 8;
+    const behavior = reduced ? "auto" : "smooth";
+    if (dir === 1 && atEnd) return box.scrollTo({ left: 0, behavior });
+    if (dir === -1 && atStart) return box.scrollTo({ left: box.scrollWidth, behavior });
+    box.scrollBy({ left: dir * w, behavior });
+  }
+  $("rev-prev").onclick = () => scroll(-1);
+  $("rev-next").onclick = () => scroll(1);
+  ["mouseenter", "focusin", "pointerdown"].forEach((ev) => wrap.addEventListener(ev, () => paused = true));
+  ["mouseleave", "focusout", "pointerup"].forEach((ev) => wrap.addEventListener(ev, () => paused = false));
+  if (!reduced) setInterval(() => { if (!paused && !document.hidden) scroll(1); }, 4000);
+})();
+
+/* Formulário → mensagem pronta no WhatsApp (no idioma e na moeda do visitante) */
+(function () {
+  const form = $("quote-form"), err = $("form-error"), btn = $("submit-btn"), label = $("submit-label");
+  const paisInput = $("pais"), paisBtn = $("pais-btn"), lista = $("pais-lista"), tel = $("whatsapp");
+  const localeDe = () => ({ pt: "pt-BR", en: "en-US", es: "es-ES", de: "de-DE" }[LANG] || "pt-BR");
+  /* opções dos campos: o valor enviado fica sempre em português; o texto mostrado segue o idioma */
+  function preencher(id, opts, rotulo) {
+    const s = $(id), atual = s.value;
+    s.innerHTML = '<option value="" disabled selected hidden></option>' + opts.map((o, i) => `<option value="${esc(o)}">${esc(rotulo ? rotulo(o, i) : opcao(o))}</option>`).join("");
+    if (atual && opts.includes(atual)) s.value = atual;
+  }
+  /* ---- país do telefone ---- */
+  let pais = PAISES[0], paisEscolhido = false;
+  /* país do telefone acompanha o idioma escolhido nas bandeiras do topo; o visitante pode trocar depois */
+  const paisPadrao = () => ({ pt: "BR", en: "US", es: "AR" }[LANG] || "BR");
+  const qtdDigitos = (p) => (p.mascara.match(/0/g) || []).length;
+  const maxDig = (p) => p.max || qtdDigitos(p);
+  const minDig = (p) => p.min || maxDig(p);
+  function nomePais(p) {
+    if (p.iso === "XX") return t("form.outroPais");
+    try { return new Intl.DisplayNames([localeDe()], { type: "region" }).of(p.iso) || p.nome; } catch (e) { return p.nome; }
+  }
+  const GLOBO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';
+  const bandeira = (iso) => (iso === "XX" ? GLOBO : `<svg viewBox="0 0 30 20" preserveAspectRatio="none">${BANDEIRAS[iso] || ""}</svg>`);
+  function preencherPaises() {
+    lista.innerHTML = PAISES.map((p) => `<li role="option" id="pais-op-${p.iso}" data-iso="${p.iso}" aria-selected="${p.iso === pais.iso}"><span class="flag${p.iso === "XX" ? " globo" : ""}" aria-hidden="true">${bandeira(p.iso)}</span><span>${esc(nomePais(p))}</span><span class="ddi">${p.ddi ? "+" + p.ddi : ""}</span></li>`).join("");
+  }
+  /* lista de países: abre no botão, navega com setas, Enter escolhe, Esc fecha, letra pula para o país */
+  let ativo = -1;
+  function marcar() {
+    [...lista.children].forEach((li, i) => li.classList.toggle("ativo", i === ativo));
+    const li = lista.children[ativo];
+    if (li) { lista.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); }
+  }
+  function abrirLista() {
+    lista.hidden = false; paisBtn.setAttribute("aria-expanded", "true");
+    ativo = PAISES.findIndex((p) => p.iso === pais.iso); marcar(); lista.focus();
+  }
+  function fecharLista(voltarFoco) {
+    lista.hidden = true; paisBtn.setAttribute("aria-expanded", "false");
+    if (voltarFoco) paisBtn.focus();
+  }
+  function escolherPais(iso) { paisEscolhido = true; definirPais(iso); fecharLista(false); err.hidden = true; tel.focus(); }
+  paisBtn.addEventListener("click", () => (lista.hidden ? abrirLista() : fecharLista(true)));
+  paisBtn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); abrirLista(); } });
+  lista.addEventListener("click", (e) => { const li = e.target.closest("li[data-iso]"); if (li) escolherPais(li.dataset.iso); });
+  lista.addEventListener("keydown", (e) => {
+    const n = PAISES.length;
+    if (e.key === "ArrowDown") { e.preventDefault(); ativo = Math.min(n - 1, ativo + 1); marcar(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); ativo = Math.max(0, ativo - 1); marcar(); }
+    else if (e.key === "Home") { e.preventDefault(); ativo = 0; marcar(); }
+    else if (e.key === "End") { e.preventDefault(); ativo = n - 1; marcar(); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (ativo >= 0) escolherPais(PAISES[ativo].iso); }
+    else if (e.key === "Escape") { e.preventDefault(); fecharLista(true); }
+    else if (e.key === "Tab") fecharLista(false);
+    else if (e.key.length === 1) {
+      const k = e.key.toLowerCase();
+      for (let s = 1; s <= n; s++) { const j = (ativo + s) % n; if (nomePais(PAISES[j]).toLowerCase().startsWith(k)) { ativo = j; marcar(); break; } }
+    }
+  });
+  document.addEventListener("click", (e) => { if (!lista.hidden && !$("pais-wrap").contains(e.target)) fecharLista(false); });
+  /* só os dígitos do número, sem código do país e sem o 0 de discagem local */
+  function digitos(v) {
+    let d = String(v || "").replace(/\D/g, "");
+    if (pais.iso === "XX") return d.slice(0, maxDig(pais));
+    if (pais.ddi && d.length > maxDig(pais) && d.startsWith(pais.ddi)) d = d.slice(pais.ddi.length);
+    if (pais.iso !== "BR" && !pais.manterZero) d = d.replace(/^0+/, "");
+    return d.slice(0, maxDig(pais));
+  }
+  function aplicarMascara(d) {
+    if (!d) return "";
+    if (pais.iso === "XX") return "+" + d;
+    let out = "", i = 0;
+    for (const ch of pais.mascara) { if (i >= d.length) break; out += ch === "0" ? d[i++] : ch; }
+    return out;
+  }
+  function telValido(d) {
+    if (pais.iso === "BR") return /^[1-9]{2}9\d{8}$/.test(d);
+    return d.length >= minDig(pais) && d.length <= maxDig(pais);
+  }
+  const telFormatado = (d) => (pais.iso === "XX" ? "+" + d : `+${pais.ddi} ${aplicarMascara(d)}`);
+  const telInternacional = (d) => (pais.iso === "XX" ? d : pais.ddi + (pais.movel || "") + d);
+  function definirPais(iso) {
+    pais = PAISES.find((p) => p.iso === iso) || PAISES[0];
+    paisInput.value = pais.iso;
+    $("pais-flag").className = "flag" + (pais.iso === "XX" ? " globo" : "");
+    $("pais-flag").innerHTML = bandeira(pais.iso);
+    lista.querySelectorAll("li").forEach((li) => li.setAttribute("aria-selected", String(li.dataset.iso === pais.iso)));
+    $("pais-ddi").textContent = pais.ddi ? "+" + pais.ddi : "+";
+    tel.placeholder = pais.iso === "BR" ? "(48) 99999-9999" : pais.iso === "XX" ? "+00 000 000 0000" : pais.mascara;
+    tel.maxLength = pais.iso === "XX" ? 16 : pais.mascara.length;
+    tel.value = aplicarMascara(digitos(tel.value));
+    preencherOrcamento();
+  }
+  tel.addEventListener("input", () => {
+    const novo = aplicarMascara(digitos(tel.value));
+    if (tel.value !== novo) { tel.value = novo; try { tel.setSelectionRange(novo.length, novo.length); } catch (e) {} }
+  });
+  /* ---- orçamento: mesmos valores, com o símbolo da moeda do país ---- */
+  const moedaAtual = () => pais.moeda || "USD";
+  function dinheiro(v, moeda) {
+    try { return new Intl.NumberFormat(localeDe(), { style: "currency", currency: moeda, currencyDisplay: moeda === "GBP" || moeda === "BRL" ? "narrowSymbol" : "symbol", minimumFractionDigits: 0, maximumFractionDigits: 0, useGrouping: "always" }).format(v); }
+    catch (e) { return moeda + " " + v; }
+  }
+  const MODELOS = { pt: ["Até {b}", "De {a} a {b}", "Acima de {a}"], en: ["Up to {b}", "{a} to {b}", "Over {a}"], es: ["Hasta {b}", "De {a} a {b}", "Más de {a}"], de: ["Bis {b}", "{a} bis {b}", "Über {a}"] };
+  function rotuloFaixa(i, moeda) {
+    if (moeda === "BRL" && LANG === "pt") return site.investimentos[i];
+    const [a, b] = FAIXAS[i];
+    const conv = (x) => x;
+    const m = MODELOS[LANG] || MODELOS.pt;
+    const modelo = a == null ? m[0] : b == null ? m[2] : m[1];
+    return modelo.replace("{a}", a == null ? "" : dinheiro(conv(a), moeda)).replace("{b}", b == null ? "" : dinheiro(conv(b), moeda));
+  }
+  function preencherOrcamento() {
+    const moeda = moedaAtual();
+    preencher("investimento", site.investimentos, (o, i) => rotuloFaixa(i, moeda));
+  }
+  function traduzirFormulario() {
+    preencher("local", site.locais); preencher("tamanho", site.tamanhos); preencher("estilo", site.estilosForm);
+    /* artista: "" = sem preferência (vai para o WhatsApp do estúdio) */
+    const sa = $("artista"), atualArt = sa.value;
+    sa.innerHTML = `<option value="">${esc(t("form.semPref"))}</option>` + site.artistas.map((a) => `<option value="${esc(a.id)}">${esc(a.nome)} · ${esc(opcao(a.especialidade))}</option>`).join("");
+    sa.value = atualArt;
+    pais = PAISES.find((p) => p.iso === paisPadrao()) || PAISES[0];
+    preencherPaises();
+    definirPais(pais.iso);
+    if (!btn.disabled) label.textContent = t("form.submit");
+    err.hidden = true;
+  }
+  traduzirFormulario();
+  aoTrocarIdioma.push(traduzirFormulario);
+  /* piercing: escolher Cwnha marca o estilo Piercing (e vice-versa) e esconde o tamanho */
+  const piercer = site.artistas.find((a) => a.tatua === false);
+  const campoTam = $("tamanho").closest("div");
+  function ajustarPiercing() { campoTam.hidden = $("estilo").value === "Piercing"; }
+  $("artista").addEventListener("change", () => { if (piercer && $("artista").value === piercer.id) $("estilo").value = "Piercing"; else if ($("estilo").value === "Piercing") $("estilo").value = ""; ajustarPiercing(); });
+  $("estilo").addEventListener("change", () => { if (piercer && $("estilo").value === "Piercing") $("artista").value = piercer.id; else if (piercer && $("artista").value === piercer.id) $("artista").value = ""; ajustarPiercing(); });
+  aoTrocarIdioma.push(ajustarPiercing);
+  let ultimoEnvio = "";
+  /* MODO DE TESTE: abra o site com ?teste no fim do endereço (seusite.com/?teste).
+     Mostra cada etapa do envio na tela e não redireciona sozinho. */
+  const VERSAO = "22/10/2026 17:20";
+  const modoTeste = /(^|[?&#])teste\b/.test(location.search.slice(1) + "&" + location.hash.slice(1));
+  let painel = null;
+  function log(m) {
+    try { console.log("[orcamento]", m); } catch (e) {}
+    if (!modoTeste) return;
+    if (!painel) {
+      painel = document.createElement("pre");
+      painel.style.cssText = "white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:.75rem;margin:0;overflow-x:auto";
+      form.appendChild(painel);
+    }
+    painel.textContent += m + "\n";
+  }
+  if (modoTeste) {
+    log("Modo de teste ativo. Versão do site: " + VERSAO);
+    log("sendBeacon disponível: " + !!navigator.sendBeacon + " | fetch disponível: " + !!window.fetch);
+    window.addEventListener("error", (ev) => log("ERRO na página: " + ev.message));
+    window.addEventListener("unhandledrejection", (ev) => log("ERRO (promise): " + (ev.reason && ev.reason.message || ev.reason)));
+  }
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  /* Envia os campos ao Make. Nunca trava: qualquer erro é ignorado e o WhatsApp abre do mesmo jeito. */
+  function enviarWebhook(dados) {
+    try {
+      const chave = JSON.stringify(Object.assign({}, dados, { data_envio: "", pagina: "" }));
+      if (!site.webhook || chave === ultimoEnvio) return Promise.resolve(); /* evita duplicar o mesmo orçamento */
+      ultimoEnvio = chave;
+      const corpo = new URLSearchParams(dados).toString();
+      /* reserva: sendBeacon (só se o fetch for recusado) */
+      const viaBeacon = (motivo) => {
+        let ok = false;
+        try {
+          if (navigator.sendBeacon) ok = navigator.sendBeacon(site.webhook, new Blob([corpo], { type: "application/x-www-form-urlencoded" }));
+        } catch (e) {}
+        log("Fetch falhou (" + motivo + "). Reserva sendBeacon: " + (ok ? "colocado na fila" : "também recusado"));
+      };
+      /* principal: fetch, que avisa se o Make respondeu. Espera no máximo 4 s antes de seguir para o WhatsApp. */
+      log("Webhook: enviando para o Make…");
+      let envio;
+      try {
+        envio = fetch(site.webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo })
+          .then(() => log("Webhook: o Make recebeu o envio ✓"))
+          .catch((e) => viaBeacon(e && e.message || "erro de rede"));
+      } catch (e) {
+        viaBeacon(e && e.message || "erro");
+        return espera(400);
+      }
+      return Promise.race([envio, espera(4000).then(() => log("Webhook: sem resposta em 4 s, seguindo assim mesmo"))]);
+    } catch (e) {
+      log("Webhook: ERRO " + (e && e.message));
+      return Promise.resolve();
+    }
+  }
+  /* data e hora no padrão brasileiro, horário de Brasília: 22/10/2026 16:54:12 */
+  function dataBR(d = new Date()) {
+    try {
+      const p = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(d);
+      const g = (t) => (p.find((x) => x.type === t) || {}).value;
+      return `${g("day")}/${g("month")}/${g("year")} ${g("hour")}:${g("minute")}:${g("second")}`;
+    } catch (e) {
+      return d.toLocaleString("pt-BR");
+    }
+  }
+  let enviando = false;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = (id) => $(id).value.trim();
+    if ($("website").value) return;
+    let msg = "";
+    const dTel = digitos(tel.value), phone = telValido(dTel) ? dTel : null;
+    if (!v("nome")) msg = t("err.nome");
+    else if (!phone) msg = t(pais.iso === "BR" ? "err.phone" : pais.iso === "XX" ? "err.phoneXX" : "err.phoneIntl");
+    else if (!v("local")) msg = t("err.local");
+    else if (!v("tamanho") && v("estilo") !== "Piercing") msg = t("err.tamanho");
+    else if (!v("estilo")) msg = t("err.estilo");
+    else if (!v("investimento")) msg = t("err.investimento");
+    else if (!v("ideia")) msg = t("err.ideia");
+    if (msg) { err.textContent = msg; err.hidden = false; return; }
+    if (enviando) return;
+    err.hidden = true;
+    const texto = (id) => { const s = $(id), o = s.options[s.selectedIndex]; return o && o.value ? o.textContent : v(id); };
+    const moeda = moedaAtual(), iFaixa = site.investimentos.indexOf(v("investimento"));
+    const orcLocal = iFaixa >= 0 ? rotuloFaixa(iFaixa, moeda) : v("investimento");
+    const art = artistaPorId(v("artista"));
+    const linhas = [
+      t("wa.intro"),
+      `*${t("wa.nome")}:* ${v("nome")}`,
+      `*${t("wa.whatsapp")}:* ${telFormatado(phone)}`,
+      `*${t("wa.local")}:* ${texto("local")}`,
+      ...(v("estilo") === "Piercing" ? [] : [`*${t("wa.tamanho")}:* ${texto("tamanho")}`]),
+      `*${t("wa.estilo")}:* ${texto("estilo")}`,
+      `*${t("wa.artista")}:* ${art ? art.nome : t("form.semPref")}`,
+      `*${t("wa.orcamento")}:* ${orcLocal}`,
+      `*${t("wa.ideia")}:* ${v("ideia")}`,
+    ].join("\n");
+    const dados = {
+      nome: v("nome"),
+      whatsapp: telFormatado(phone),
+      whatsapp_numero: telInternacional(phone),
+      pais: nomePais(pais),
+      local_do_corpo: texto("local"),
+      tamanho: texto("tamanho"),
+      estilo: texto("estilo"),
+      artista: art ? art.nome : "Sem preferência",
+      orcamento: orcLocal,
+      moeda: moeda,
+      idioma: { pt: "Português", en: "English", es: "Español", de: "Deutsch" }[LANG],
+      ideia: v("ideia"),
+      data_envio: dataBR(),
+      pagina: location.href,
+    };
+    /* com artista escolhido (e WhatsApp próprio) o orçamento vai direto para ele; senão, para o estúdio */
+    const urlWhatsApp = `${site.whatsappBase}?text=${encodeURIComponent(linhas)}`; /* formulário sempre vai para o WhatsApp do Rafael Luz */
+    enviando = true; btn.disabled = true; label.textContent = t("form.sending");
+    log("Formulário válido. Dados: " + JSON.stringify(dados));
+    /* Meta Pixel: registra o envio do formulário como Lead */
+    try { if (window.fbq) { fbq("track", "Lead", { content_name: "Orçamento de tatuagem", content_category: dados.estilo }); log("Meta Pixel: evento Lead enviado"); } } catch (e) {}
+    try { await enviarWebhook(dados); } catch (e) { log("ERRO no envio: " + (e && e.message)); }
+    if (modoTeste) {
+      log("Redirecionaria para: " + urlWhatsApp.slice(0, 80) + "…");
+      const a = document.createElement("a"); a.href = urlWhatsApp; a.textContent = "Continuar para o WhatsApp"; a.className = "link-accent";
+      form.appendChild(a); enviando = false; btn.disabled = false; label.textContent = t("form.submit");
+      return;
+    }
+    /* abre o WhatsApp automaticamente. O botão abaixo fica de reserva caso o navegador não abra sozinho. */
+    let ir = $("ir-wa");
+    if (!ir) { ir = document.createElement("a"); ir.id = "ir-wa"; ir.className = "btn btn-block btn-wa"; ir.rel = "noopener noreferrer"; form.appendChild(ir); }
+    ir.href = urlWhatsApp; ir.innerHTML = '<svg class="icon icon-wa"><use href="#i-wa"/></svg>' + esc(t("form.continuar"));
+    window.location.href = urlWhatsApp;
+    setTimeout(() => { enviando = false; btn.disabled = false; label.textContent = t("form.submit"); }, 2500);
+  });
+})();
+
+
+/* arrastar com o mouse (e dedo) em todos os carrosséis de rolagem: trabalhos dos artistas, avaliações e estúdio */
+(function () {
+  function arrastavel(el) {
+    if (!el || el.dataset.drag) return; el.dataset.drag = "1";
+    let ini = null, moveu = 0;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      ini = { x: e.clientX, left: el.scrollLeft }; moveu = 0;
+      el.style.scrollSnapType = "none"; el.style.scrollBehavior = "auto"; el.classList.add("arrastando");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!ini) return;
+      const dx = e.clientX - ini.x; moveu = Math.max(moveu, Math.abs(dx));
+      el.scrollLeft = ini.left - dx;
+    });
+    const soltar = () => {
+      if (!ini) return; ini = null; el.classList.remove("arrastando");
+      /* encaixa no item mais próximo */
+      const item = el.firstElementChild; const passo = item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || getComputedStyle(el).gap || 0) : el.clientWidth;
+      const alvo = Math.round(el.scrollLeft / passo) * passo;
+      el.scrollTo({ left: alvo, behavior: "smooth" });
+      setTimeout(() => { el.style.scrollSnapType = ""; el.style.scrollBehavior = ""; }, 400);
+    };
+    window.addEventListener("pointerup", soltar); window.addEventListener("pointercancel", soltar);
+    /* não abre foto/link se foi um arrasto */
+    el.addEventListener("click", (e) => { if (moveu > 6) { e.preventDefault(); e.stopPropagation(); moveu = 0; } }, true);
+    el.addEventListener("dragstart", (e) => e.preventDefault());
+  }
+  function ligar() { document.querySelectorAll(".works, #reviews, #studio-gal").forEach(arrastavel); }
+  ligar(); aoTrocarIdioma.push(() => setTimeout(ligar, 0));
+})();
+$("year").textContent = new Date().getFullYear();
+/* vídeo do topo: toca sozinho como um GIF (sem som, sem controles, em loop).
+   Se o celular bloquear o vídeo (ex.: iPhone no modo pouca bateria), troca por uma animação em imagem (banner-anim.webp). */
+(function () {
+  const v = $("hero-video"); if (!v) return;
+  v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; v.controls = false;
+  let trocado = false;
+  function trocarPorAnimacao() {
+    if (trocado) return; trocado = true;
+    const img = new Image();
+    img.className = "hero-video"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
+    img.src = "assets/banner-anim.webp?v=hd";
+    v.replaceWith(img);
+  }
+  function tocar() {
+    if (trocado) return;
+    try {
+      const p = v.play();
+      if (p && p.catch) p.catch(() => trocarPorAnimacao());
+    } catch (e) { trocarPorAnimacao(); }
+  }
+  tocar();
+  v.addEventListener("pause", () => { if (!document.hidden) setTimeout(() => { if (v.paused && !document.hidden) tocar(); }, 300); });
+  v.addEventListener("ended", () => { v.currentTime = 0; tocar(); });
+  /* se em 2,5 s ainda não começou a tocar, usa a animação */
+  setTimeout(() => { if (!trocado && (v.paused || v.readyState < 2)) trocarPorAnimacao(); }, 2500);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tocar(); });
+  ["touchstart", "click", "scroll"].forEach((ev) => window.addEventListener(ev, tocar, { once: true, passive: true }));
+})();
+
+/* Troca de idioma pelas bandeiras do topo */
+function aplicarMarca() {
+  document.title = site.marca;
+  document.querySelectorAll("[data-marca]").forEach((el) => { el.textContent = site.marca; });
+  document.querySelectorAll('[data-link="privacidade"]').forEach((a) => { if (site.privacidade) a.href = site.privacidade; else a.hidden = true; });
+  document.querySelectorAll("[data-instagram]").forEach((el) => { el.textContent = site.instagramUsuario; });
+  document.querySelectorAll('[data-link="instagram"]').forEach((a) => { a.href = site.instagram; });
+  document.querySelectorAll('[data-link="google"]').forEach((a) => { a.href = site.google; });
+  document.querySelectorAll('[data-link="google-avaliar"]').forEach((a) => { a.href = site.googleAvaliar; });
+  const og = document.querySelector('meta[property="og:title"]'); if (og) og.content = site.marca;
+}
+function aplicarTextos() {
+  aplicarMarca();
+  document.querySelectorAll(".ph-label").forEach((el) => { el.textContent = t("ph.label"); });
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) => el.dataset.i18nAttr.split(";").forEach((par) => {
+    const [a, k] = par.split(":"); el.setAttribute(a.trim(), t(k.trim()));
+  }));
+  $("rev-traduzido").hidden = !t("rev.translated");
+}
+function setLang(l, inicial) {
+  if (!LANGS.includes(l)) return;
+  LANG = l;
+  if (!inicial) { try { localStorage.setItem("lang", l); } catch (e) {} }
+  document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es", de: "de" }[l];
+  const md = document.querySelector('meta[name="description"]'); if (md) md.content = t("meta.desc");
+  const og = document.querySelector('meta[property="og:locale"]'); if (og) og.content = { pt: "pt_BR", en: "en_US", es: "es_ES", de: "de_DE" }[l];
+  aplicarTextos();
+  aoTrocarIdioma.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+  document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+}
+document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(LANG, true);
+</script>
+
+</body>
+</html>
