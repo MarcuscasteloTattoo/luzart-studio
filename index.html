@@ -695,7 +695,7 @@ const site = {
   endereco: "R. dos Ilhéus, 38 - Centro, Florianópolis - SC, 88010-560",
   googleAvaliar: "https://search.google.com/local/writereview?placeid=ChIJ7xun7lFJJ5URtx9W7X3fhfk", /* link direto para deixar avaliação */                         /* link do perfil do estúdio no Google (avaliações) */
   privacidade: "https://luzarttattoo.com.br/privacy-policy",
-  /* WhatsApp que recebe TODOS os orçamentos do formulário (Rafael Luz). Os botões dos artistas usam o WhatsApp de cada um. */
+  /* WhatsApp do formulário quando a pessoa escolhe "Sem preferência" (Rafael Luz). Com artista escolhido, vai para o WhatsApp dele. */
   whatsappBase: "https://wa.me/5548988052002",
   /* mapa do Google: endereço de incorporação (Google Maps → Compartilhar → Incorporar um mapa → só o link do src) */
   /* mapa interativo: localização exata do estúdio (coordenadas do Google Maps do estúdio) */
@@ -1522,8 +1522,8 @@ const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g,
       data_envio: dataBR(),
       pagina: location.href,
     };
-    /* com artista escolhido (e WhatsApp próprio) o orçamento vai direto para ele; senão, para o estúdio */
-    const urlWhatsApp = `${site.whatsappBase}?text=${encodeURIComponent(linhas)}`; /* formulário sempre vai para o WhatsApp do Rafael Luz */
+    /* o orçamento vai para o WhatsApp do artista escolhido; "Sem preferência" vai para o Rafael Luz (whatsappBase) */
+    const urlWhatsApp = art && art.whatsapp ? waLink(art.whatsapp, linhas) : `${site.whatsappBase}?text=${encodeURIComponent(linhas)}`;
     enviando = true; btn.disabled = true; label.textContent = t("form.sending");
     log("Formulário válido. Dados: " + JSON.stringify(dados));
     /* Meta Pixel: registra o envio do formulário como Lead */
