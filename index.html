@@ -7,6 +7,7 @@
 <meta name="description" content="Estúdio de tatuagem e piercing no Centro de Florianópolis. Conheça os artistas da Luzart Tattoo e peça seu orçamento pelo WhatsApp.">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="preload" as="image" href="assets/banner-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap">
@@ -361,9 +362,10 @@ input::placeholder, textarea::placeholder { color: #6f6a61; }
 .studio-gal > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .studio-gal .ph { aspect-ratio: 4 / 5; border-radius: .75rem; }
 .studio-nav { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .75rem; }
-.dots { display: flex; gap: .4rem; }
-.dot { width: .55rem; height: .55rem; padding: 0; border-radius: 999px; border: 0; background: var(--border); cursor: pointer; transition: background .2s, width .2s; }
-.dot[aria-current="true"] { width: 1.4rem; background: var(--accent); }
+.dots { display: flex; gap: 0; }
+.dot { position: relative; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: .55rem; height: .55rem; margin: -.275rem 0 0 -.275rem; border-radius: 999px; background: rgb(212 175 55 / .25); transition: transform .2s, background .2s; }
+.dot[aria-current="true"]::before { transform: scaleX(2.4); background: #d4af37; }
 .mapa { margin-top: 3rem; border-radius: .75rem; overflow: hidden; border: 1px solid var(--border); background: var(--secondary-soft); aspect-ratio: 16 / 9; }
 @media (max-width: 640px) { .mapa { aspect-ratio: 4 / 3; } }
 .mapa iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -427,8 +429,6 @@ select option { background: #131211; color: #f4f1ea; }
 .pais-lista { background: #131211; border-color: var(--border); box-shadow: 0 12px 30px rgb(0 0 0 / .6); }
 .pais-lista li:hover, .pais-lista li.ativo { background: #1c1a15; }
 .studio-info svg { color: var(--gold); }
-.dot { background: rgb(212 175 55 / .25); }
-.dot[aria-current="true"] { background: var(--gold-grad); }
 .mapa { background: linear-gradient(160deg, #161513 0%, #0e0d0c 100%); border-color: var(--border); }
 .mapa-link b { color: #fff; }
 .mapa-link span { color: var(--gold); }
@@ -1034,9 +1034,13 @@ function placeholder(motivo, label) {
     <span class="ph-label">${esc(t("ph.label"))}</span></span>`;
 }
 /* fotos em assets/ têm uma versão menor (-480) para telas pequenas */
+/* versões menores para celular: trabalhos dos artistas (360/640), estúdio (480/800), estilos (480/900) */
 function srcset(src, sizes) {
-  if (!sizes || !/^assets\/(portfolio|estilo)-[\w-]+\.webp$/.test(src)) return "";
-  return ` srcset="${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} 900w" sizes="${sizes}"`;
+  if (!sizes) return "";
+  if (/^assets\/(rafael|damisel|julia|vanessa|cami|hands|cwnha)-\d+\.webp$/.test(src)) return ` srcset="${src.replace(/\.webp$/, "-360.webp")} 360w, ${src} 640w" sizes="${sizes}"`;
+  if (/^assets\/estudio-\d+\.webp$/.test(src)) return ` srcset="${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} 800w" sizes="${sizes}"`;
+  if (/^assets\/(portfolio|estilo)-[\w-]+\.webp$/.test(src)) return ` srcset="${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} 900w" sizes="${sizes}"`;
+  return "";
 }
 function media(src, alt, motivo, lazy = true, sizes = "") {
   return src ? `<span class="ph"><img src="${esc(src)}"${srcset(src, sizes)} alt="${esc(alt)}" ${lazy ? 'loading="lazy"' : ""} decoding="async" draggable="false"></span>` : placeholder(motivo, alt);
@@ -1063,7 +1067,8 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
   });
   const st = { paused: false, pos: 0, target: null, drag: null, moved: 0 };
   /* largura medida só quando muda e animação parada fora da tela: evita reflow a cada quadro */
-  let copyW = copy.offsetWidth, visivel = true;
+  /* largura medida pelo ResizeObserver depois do layout (evita reflow forçado ao abrir a página) */
+  let copyW = window.ResizeObserver ? 0 : copy.offsetWidth, visivel = true;
   if (window.ResizeObserver) new ResizeObserver(() => { copyW = copy.offsetWidth; }).observe(copy);
   else window.addEventListener("resize", () => { copyW = copy.offsetWidth; });
   if (window.IntersectionObserver) new IntersectionObserver((en) => { visivel = en[0].isIntersecting; }, { rootMargin: "100px" }).observe(viewport);
@@ -1120,7 +1125,7 @@ const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g,
       const nome1 = a.nome.split(" ")[0];
       const wa = waLink(a.whatsapp, t("art.wa", { nome: nome1 }));
       const trab = (a.trabalhos || []).concat(["", "", "", ""]).slice(0, Math.max(4, (a.trabalhos || []).length));
-      const works = trab.map((src, i) => `<div class="work">${media(src, t("pf.alt", { nome: a.nome }) + " " + (i + 1), ["sol", "floral", "ramo", "linhas", "geo", "lua"][i % 6], true)}</div>`).join("");
+      const works = trab.map((src, i) => `<div class="work">${media(src, t("pf.alt", { nome: a.nome }) + " " + (i + 1), ["sol", "floral", "ramo", "linhas", "geo", "lua"][i % 6], true, "(min-width: 600px) 17rem, 48vw")}</div>`).join("");
       return `<article class="artist" aria-label="${esc(a.nome)}">
         <div class="artist-left">
           <div class="artist-info">${media(a.foto, t("art.foto", { nome: a.nome }), a.motivo, true)}<h3>${esc(a.nome)}</h3><p class="esp">${esc(opcao(a.especialidade))}</p></div>
@@ -1187,7 +1192,7 @@ const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g,
 (function () {
   const gal = $("studio-gal"), mapa = $("mapa");
   function render() {
-    gal.innerHTML = site.estudioFotos.map((f, i) => media(f.src, f.alt || t("st.alt"), f.motivo, true)).map((h) => `<div>${h}</div>`).join("");
+    gal.innerHTML = site.estudioFotos.map((f, i) => media(f.src, f.alt || t("st.alt"), f.motivo, true, "(min-width: 900px) 34rem, 92vw")).map((h) => `<div>${h}</div>`).join("");
     const fr = mapa.querySelector("iframe"); if (fr) fr.title = t("st.mapa");
   }
   render();
@@ -1199,7 +1204,7 @@ const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g,
   const ir = (i) => gal.scrollTo({ left: ((i + n) % n) * gal.clientWidth, behavior: reduced ? "auto" : "smooth" });
   const marcar = () => { const k = atual(); dots.querySelectorAll(".dot").forEach((d, i) => d.setAttribute("aria-current", String(i === k))); };
   let tmr; gal.addEventListener("scroll", () => { clearTimeout(tmr); tmr = setTimeout(marcar, 60); });
-  marcar();
+  requestAnimationFrame(marcar);
   $("st-prev").onclick = () => ir(atual() - 1);
   $("st-next").onclick = () => ir(atual() + 1);
   dots.addEventListener("click", (e) => { const d = e.target.closest(".dot"); if (d) ir(+d.dataset.i); });
