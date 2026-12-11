@@ -481,7 +481,14 @@ footer { background: #050505; border-color: var(--border); }
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="assets/banner-poster.webp">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<!-- Meta Pixel (opcional): cole aqui o código do seu pixel. Veja o README. -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1174921840367416');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1174921840367416&ev=PageView&noscript=1"></noscript>
+<!-- Fim do Meta Pixel -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -701,13 +708,13 @@ const site = {
      tatua: false = não aparece no formulário de tatuagem (ex.: body piercer); o botão do card abre o WhatsApp direto. */
   /* trabalhos: fotos do carrossel de cada artista (4:5). Vazio = quadros "Foto a adicionar". */
   artistas: [
+    { id: "cwnha",   nome: "Cwnha", especialidade: "Body piercer", instagram: "https://www.instagram.com/cwnhapiercer?igsh=N2htNHU2bzQwZmU2", whatsapp: "5551996470333", foto: "assets/artista-cwnha.webp", motivo: "sol", tatua: false, trabalhos: ["assets/cwnha-01.webp", "assets/cwnha-02.webp", "assets/cwnha-03.webp", "assets/cwnha-04.webp", "assets/cwnha-05.webp", "assets/cwnha-06.webp", "assets/cwnha-07.webp"] },
     { id: "rafael",  nome: "Rafael Luz", especialidade: "Hiper-realismo preto e cinza", instagram: "https://www.instagram.com/luzart_tattoo/", whatsapp: "5548988052002", foto: "assets/artista-rafael.webp", motivo: "sol", trabalhos: ["assets/rafael-01.webp", "assets/rafael-02.webp", "assets/rafael-03.webp", "assets/rafael-04.webp", "assets/rafael-05.webp", "assets/rafael-06.webp", "assets/rafael-07.webp"] },
-    { id: "damisel", nome: "Damisel", especialidade: "Realismo colorido", instagram: "https://www.instagram.com/dami_tattoo/", whatsapp: "5548991401511", foto: "assets/artista-damisel.webp", motivo: "floral", trabalhos: ["assets/damisel-04.webp", "assets/damisel-03.webp", "assets/estilo-realismo-colorido.webp", "assets/damisel-01.webp", "assets/damisel-02.webp", "assets/damisel-05.webp", "assets/damisel-06.webp"] },
     { id: "julia",   nome: "Julia", especialidade: "Traços finos", instagram: "https://www.instagram.com/brigidainktattoo/?hl=en", whatsapp: "5547991462215", foto: "assets/artista-julia.webp", motivo: "ramo", trabalhos: ["assets/julia-01.webp", "assets/julia-02.webp", "assets/julia-03.webp", "assets/julia-04.webp", "assets/julia-05.webp", "assets/julia-06.webp"] },
+    { id: "damisel", nome: "Damisel", especialidade: "Realismo colorido", instagram: "https://www.instagram.com/dami_tattoo/", whatsapp: "5548991401511", foto: "assets/artista-damisel.webp", motivo: "floral", trabalhos: ["assets/damisel-04.webp", "assets/damisel-03.webp", "assets/estilo-realismo-colorido.webp", "assets/damisel-01.webp", "assets/damisel-02.webp", "assets/damisel-05.webp", "assets/damisel-06.webp"] },
     { id: "vanessa", nome: "Vanessa", especialidade: "Traços finos", instagram: "https://www.instagram.com/vanessa_tatto", whatsapp: "5543996014684", foto: "assets/artista-vanessa.webp", motivo: "linhas", trabalhos: ["assets/vanessa-01.webp", "assets/vanessa-02.webp", "assets/vanessa-03.webp", "assets/vanessa-04.webp", "assets/vanessa-05.webp", "assets/vanessa-06.webp"] },
     { id: "cami",    nome: "Cami", especialidade: "Delicadas e coloridas", instagram: "https://www.instagram.com/camitattoo_br?igsh=bnB3ZW1oZHBhdWls", whatsapp: "5548992216161", foto: "assets/artista-cami.webp", motivo: "lua", trabalhos: ["assets/cami-01.webp", "assets/cami-02.webp", "assets/cami-03.webp", "assets/cami-04.webp", "assets/cami-05.webp", "assets/cami-06.webp"] },
     { id: "hands",   nome: "Hands", especialidade: "Blackout | Suminagashi", instagram: "https://www.instagram.com/inkedbyhand__?igsh=MXFhZ2s2aGs5MXNpZA%3D%3D", whatsapp: "5548988695135", foto: "assets/artista-hands.webp", motivo: "geo", trabalhos: ["assets/hands-01.webp", "assets/hands-02.webp", "assets/hands-03.webp", "assets/hands-04.webp", "assets/hands-05.webp"] },
-    { id: "cwnha",   nome: "Cwnha", especialidade: "Body piercer", instagram: "https://www.instagram.com/cwnhapiercer?igsh=N2htNHU2bzQwZmU2", whatsapp: "5551996470333", foto: "assets/artista-cwnha.webp", motivo: "sol", tatua: false, trabalhos: ["assets/cwnha-01.webp", "assets/cwnha-02.webp", "assets/cwnha-03.webp", "assets/cwnha-04.webp", "assets/cwnha-05.webp", "assets/cwnha-06.webp", "assets/cwnha-07.webp"] },
   ],
 
   /* cards do carrossel de estilos. artistas: ids de quem faz o estilo. form: opção marcada no formulário ao clicar */
@@ -1132,6 +1139,12 @@ const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g,
   }
   render();
   aoTrocarIdioma.push(render);
+  /* Meta Pixel: clique no WhatsApp de um artista = Contact */
+  grid.addEventListener("click", (e) => {
+    const wa = e.target.closest('.artist .btn[href*="wa.me"]'); if (!wa) return;
+    const nome = (wa.closest(".artist").querySelector("h3") || {}).textContent || "";
+    try { if (window.fbq) fbq("track", "Contact", { content_name: "WhatsApp " + nome }); } catch (err) {}
+  });
   grid.addEventListener("click", (e) => {
     const b = e.target.closest(".works-nav"); if (!b) return;
     const w = b.parentElement.querySelector(".works"), item = w.querySelector(".work");
