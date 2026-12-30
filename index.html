@@ -1143,7 +1143,9 @@ const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g,
           <div class="artist-info">${media(a.foto, t("art.foto", { nome: a.nome }), a.motivo, true)}<h3>${esc(a.nome)}</h3><p class="esp">${esc(opcao(a.especialidade))}</p></div>
           <div class="artist-acts">
             <a class="ig-btn" href="${esc(a.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram ${esc(a.nome)}"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-            <a class="btn" href="#orcamento" data-orcar="${esc(a.id)}"><span class="go-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>${esc(a.tatua === false ? t("art.piercing") : t("art.orcar", { nome: nome1 }))}</a>
+            ${a.tatua === false
+              ? `<a class="btn" href="${esc(waLink(a.whatsapp, t("art.wa", { nome: nome1 })))}" target="_blank" rel="noopener noreferrer" data-wa-artista="${esc(a.nome)}"><span class="wa-dot" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>${esc(t("art.piercing"))}</a>`
+              : `<a class="btn" href="#orcamento" data-orcar="${esc(a.id)}"><span class="go-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>${esc(t("art.orcar", { nome: nome1 }))}</a>`}
           </div>
         </div>
         <div class="works-wrap">
@@ -1156,7 +1158,12 @@ const waLink = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g,
   }
   render();
   aoTrocarIdioma.push(render);
-  /* clique em "Orçar com…": leva ao formulário e marca o artista (Cwnha marca Piercing) */
+  /* Meta Pixel: clique no WhatsApp da piercer = Contact */
+  grid.addEventListener("click", (e) => {
+    const wa = e.target.closest("[data-wa-artista]"); if (!wa) return;
+    try { if (window.fbq) fbq("track", "Contact", { content_name: "WhatsApp " + wa.dataset.waArtista }); } catch (err) {}
+  });
+  /* clique em "Orçar com…": leva ao formulário e marca o artista */
   grid.addEventListener("click", (e) => {
     const b = e.target.closest("[data-orcar]"); if (!b) return;
     const sa = $("artista"); sa.value = b.dataset.orcar;
